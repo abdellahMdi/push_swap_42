@@ -37,7 +37,7 @@ int	*convert_to_int(int ac, char **av)
 	i = 0;
 	while (i < ac - 1)
 	{
-		avint[i] = atoi(av[i + 1]);
+		avint[i] = ft_atoi(av[i + 1]);
 		i++;
 	}
 	return (avint);

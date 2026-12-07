@@ -6,7 +6,7 @@ int	main(int ac, char **av)
 	int	*avint;
 
 	avint = convert_to_int(ac, av);
-	if (!check_is_dup(ac, avint) || !check_input(ac, av))
+	if (!check_input(ac, av))
 		return (0);
 	disorder = get_disorder(ac, avint);
 	printf("%.2f\n", disorder);

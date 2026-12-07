@@ -9,7 +9,7 @@ static int	is_integer(char *av)
 	i = 0;
 	while (i < size)
 	{
-		if (!ft_isdigit(av[i]))
+		if (!ft_isdigit(av[i]) && (av[i] != '-' && av[i] != '+'))
 			return (0);
 		i++;
 	}
