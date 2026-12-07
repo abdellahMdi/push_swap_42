@@ -1,4 +1,4 @@
-#include "push_swa.h"
+#include "push_swap.h"
 
 float	get_disorder(int ac, int *av)
 {

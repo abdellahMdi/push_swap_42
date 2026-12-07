@@ -8,10 +8,12 @@ int	main(int ac, char **av)
 	avint = convert_to_int(ac, av);
 	disorder = get_disorder(ac, avint);
 	printf("%.2f\n", disorder);
-	if (disorder < 0.2)
+	/*if (disorder < 0.2)
 		simple();
 	else if (disorder < 0.5)
 		medium();
 	else
 		complexe();
+		*/
+	return (0);
 }
