@@ -24,12 +24,6 @@ and the symboles of each rule are the following:
 'b' : pb;
 ==============================================
 */
-typedef struct l_stack
-{
-    long num;
-    void *prev;
-    void *next;
-} stack;
 
 typedef struct lists
 {

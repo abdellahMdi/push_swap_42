@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:15:40 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/10/22 09:15:43 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:19:27 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
+void	ft_lstadd_back(stack **lst, stack *new)
 {
-	t_list	*p;
+	stack	*p;
 
 	if (!new || !lst)
 		return ;
@@ -27,4 +27,5 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	while (p->next)
 		p = p->next;
 	p->next = new;
+	new->prev = p;
 }

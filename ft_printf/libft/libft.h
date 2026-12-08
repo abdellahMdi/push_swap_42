@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:29:26 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/10/29 06:28:37 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:16:07 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,13 @@
 # include <unistd.h>
 # include <stdlib.h>
 
-typedef struct s_list
+typedef struct l_stack
 {
-	void			*content;
-	struct s_list	*next;
-}	t_list;
+    long num;
+    void *prev;
+    void *next;
+} stack;
+
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -58,13 +60,13 @@ void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 
-t_list	*ft_lstnew(void *content);
-void	ft_lstadd_front(t_list **lst, t_list *new);
-int		ft_lstsize(t_list *lst);
-t_list	*ft_lstlast(t_list *lst);
-void	ft_lstadd_back(t_list **lst, t_list *new);
-void	ft_lstdelone(t_list *lst, void (*del)(void *));
-void	ft_lstclear(t_list **lst, void (*del)(void *));
-void	ft_lstiter(t_list *lst, void (*f)(void *));
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
+stack	*ft_lstnew(void *content);
+void	ft_lstadd_front(stack **lst, stack *new);
+int		ft_lstsize(stack *lst);
+stack	*ft_lstlast(stack *lst);
+void	ft_lstadd_back(stack **lst, stack *new);
+void	ft_lstdelone(stack *lst, void (*del)(void *));
+void	ft_lstclear(stack **lst, void (*del)(void *));
+void	ft_lstiter(stack *lst, void (*f)(void *));
+stack	*ft_lstmap(stack *lst, void *(*f)(void *), void (*del)(void *));
 #endif
