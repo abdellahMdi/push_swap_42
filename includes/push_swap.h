@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 23:16:43 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/08 23:16:55 by abdemahm         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -37,20 +25,22 @@ and the symboles of each rule are the following:
 ==============================================
 */
 
-typedef struct lists
+typedef struct s_stacks
 {
-    stack *a;
-    stack *b;
-    char *operations;
-} gr_stacks;
+    t_stack	*a;
+    t_stack	*b;
+    char	*operations;
+} t_stacks;
 
 
-int	*convert_to_int(int ac, char **av);
-float	get_disorder(int ac, int *av);
+long	*convert_to_int(int ac, char **av);
+
+float	get_disorder(int ac, long *av);
 int	check_input(int ac, char **av);
-int	check_is_dup(int ac, int *avint);
-int ra(gr_stacks **stacks);
-int rb(gr_stacks **stacks);
-int rr(gr_stacks **stacks);
+int	check_is_dup(int ac, long *avint);
+int	ra(t_stacks **stacks);
+int	rb(t_stacks **stacks);
+int	rr(t_stacks **stacks);
+int	check_is_int(int ac, long *avint);
 
 #endif

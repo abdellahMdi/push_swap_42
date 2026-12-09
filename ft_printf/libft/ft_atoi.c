@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:11:06 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/10/27 08:23:36 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:11:37 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@ static int	skip_and_get_sign(int *sign, const char *str)
 	return (i);
 }
 
-int	ft_atoi(const char *str)
+long	ft_atoi(const char *str)
 {
-	int							i;
-	int							sign;
-	long						r;
+	int		i;
+	int		sign;
+	long	r;
 
 	sign = 1;
 	r = 0;
@@ -42,5 +42,5 @@ int	ft_atoi(const char *str)
 		r = r * 10 + (str[i] - '0');
 		i++;
 	}
-	return ((int)(r * sign));
+	return ((long)(r * sign));
 }

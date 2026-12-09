@@ -18,6 +18,6 @@ void	*ft_memset(void *s, int c, size_t n)
 
 	p = (char *)s;
 	while (n--)
-		*p++ = (char )c;
+		*p++ = (char)c;
 	return (s);
 }

@@ -6,13 +6,13 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:19:20 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/08 12:11:52 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:53:57 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_lstsize(stack *lst)
+int	ft_lstsize(t_stack *lst)
 {
 	int	n;
 

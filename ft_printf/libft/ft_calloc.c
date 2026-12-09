@@ -14,8 +14,8 @@
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	void			*s;
-	size_t			max;
+	void	*s;
+	size_t	max;
 
 	max = -1;
 	if (nmemb && size && nmemb > max / size)

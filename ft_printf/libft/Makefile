@@ -52,7 +52,7 @@ $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 %.o: %.c libft.h
-	cc -Wall -Wextra -Werror -c $< -o $@
+	cc -g -Wall -Wextra -Werror -c $< -o $@
 
 clean:
 	rm -f $(OBJS)

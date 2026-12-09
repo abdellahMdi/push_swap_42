@@ -67,9 +67,9 @@ static void	copy_word(char *s, char const **as, char c)
 
 char	**ft_split(char const *s, char c)
 {
-	char		**p;
-	size_t		i;
-	size_t		n;
+	char	**p;
+	size_t	i;
+	size_t	n;
 
 	if (!s)
 		return (NULL);

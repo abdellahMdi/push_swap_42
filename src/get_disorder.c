@@ -1,12 +1,11 @@
 #include "push_swap.h"
 
-float	get_disorder(int ac, int *av)
+float	get_disorder(int ac, long *av)
 {
-	int	i;
-	int	j;
+	int		i;
+	int		j;
 	size_t	mistakes;
 	float	res;
-
 
 	i = 0;
 	mistakes = 0;
@@ -26,12 +25,12 @@ float	get_disorder(int ac, int *av)
 	return (res);
 }
 
-int	*convert_to_int(int ac, char **av)
+long	*convert_to_int(int ac, char **av)
 {
 	int	i;
-	int	*avint;
+	long	*avint;
 
-	avint = malloc(sizeof(int) * ac);
+	avint = malloc(sizeof(long) * ac);
 	if (!avint)
 		return (NULL);
 	i = 0;

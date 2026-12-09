@@ -17,5 +17,5 @@ void	ft_putendl_fd(char *str, int fd)
 	if (!str || fd < 0)
 		return ;
 	write(fd, str, ft_strlen(str));
-	write (fd, "\n", 1);
+	write(fd, "\n", 1);
 }
