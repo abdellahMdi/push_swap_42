@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   range_based_alg.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:41:34 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/09 16:43:07 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:36:22 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
+#include "push_swap.h"
 
 void range_based_sorting(t_stacks **stacks)
 {

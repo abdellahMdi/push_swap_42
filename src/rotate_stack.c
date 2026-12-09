@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   rotate_stack.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:28:00 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/09 18:04:24 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:39:45 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/push_swap.h"
+#include "push_swap.h"
 
 static int	rotate_stack(t_stack **top, char *operations, char symbol)
 {

@@ -9,7 +9,10 @@ INC = -Iincludes
 
 SRC = src/check_input.c \
       src/get_disorder.c \
-	  src/allowed_ops.c
+      src/push_stack.c \
+	  src/reverse_rotate_stack.c \
+      src/rotate_stack.c \
+      src/swap_stack.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -20,10 +23,10 @@ $(LIB) : $(OBJ)
 	cp $(LIBFTPRINTF) $(LIB)
 	ar rcs $(LIB)  $(OBJ)
 
-$(NAME) : $(LIB) main.c
+$(NAME) : $(LIB) main.c ft_printf
 	cc -g -Wall -Wextra -Werror  main.c $(LIB) $(INC) -o $(NAME)
 
-%.o:%.c includes/push_swap.h
+%.o:%.c ./includes/push_swap.h
 	cc -g -Wall -Wextra -Werror $(INC) -c $< -o $@
 
 clean :
