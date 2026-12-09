@@ -6,11 +6,11 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:28:00 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/09 16:28:53 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:04:24 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
+#include "../includes/push_swap.h"
 
 static int	rotate_stack(t_stack **top, char *operations, char symbol)
 {
@@ -25,6 +25,7 @@ static int	rotate_stack(t_stack **top, char *operations, char symbol)
 	lst = *top;
 	*top = lst->next;
 	(*top)->prev = NULL;
+	lst->next = NULL;
 	ft_lstadd_back(top, lst);
 	*ops = symbol;
 	return (1);

@@ -6,11 +6,11 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:29:26 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/09 16:29:43 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:04:15 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
+#include "../includes/push_swap.h"
 
 static int	swap_stack(t_stack **top, char *operations, char symbol)
 {
