@@ -27,6 +27,7 @@ void	print_list(t_stacks *tmp)
 	}
 }
 
+
 // void    selection_sort(t_stacks **head, int size)
 // {
 //     int i;
