@@ -38,9 +38,20 @@ long	*convert_to_int(int ac, char **av);
 float	get_disorder(int ac, long *av);
 int	check_input(int ac, char **av);
 int	check_is_dup(int ac, long *avint);
+int	check_is_int(int ac, long *avint);
+
+//rules
+
+int	pa(t_stacks **stacks);
+int	pb(t_stacks **stacks);
+int	rra(t_stacks **stacks);
+int	rrb(t_stacks **stacks);
+int	rrr(t_stacks **stacks);
 int	ra(t_stacks **stacks);
 int	rb(t_stacks **stacks);
 int	rr(t_stacks **stacks);
-int	check_is_int(int ac, long *avint);
+int	sa(t_stacks **stacks);
+int	sb(t_stacks **stacks);
+int	ss(t_stacks **stacks);
 
 #endif
