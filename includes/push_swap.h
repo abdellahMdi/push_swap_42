@@ -33,12 +33,22 @@ typedef struct s_stacks
 } t_stacks;
 
 
+    // get disorder
 long	*convert_to_int(int ac, char **av);
-
 float	get_disorder(int ac, long *av);
+
+    //check inputs
 int	check_input(int ac, char **av);
 int	check_is_dup(int ac, long *avint);
 int	check_is_int(int ac, long *avint);
+
+    //all the algo
+void	simple(t_stacks **head);
+void    medium(t_stacks **head);
+void    complex(t_stacks **head);
+
+    // push_swap
+void	push_swap(int ac, char **av);
 
 //rules
 
