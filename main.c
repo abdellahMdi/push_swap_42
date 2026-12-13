@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:49 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/13 07:58:50 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/13 08:00:49 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,5 @@ void	print_list_a(t_stacks *tmp)
 
 int	main(int ac, char **av)
 {
-	
 	push_swap(ac, av);
 }
