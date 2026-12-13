@@ -14,5 +14,6 @@ void	print_list_a(t_stacks *tmp)
 
 int	main(int ac, char **av)
 {
+	
 	push_swap(ac, av);
 }

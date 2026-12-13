@@ -47,8 +47,10 @@ void	simple(t_stacks **head);
 void    medium(t_stacks **head);
 void    complex(t_stacks **head);
 
-    // push_swap
+    // push_swap && sorting
 void	push_swap(int ac, char **av);
+void    sort_2(t_stacks **head);
+void    sort_3(t_stacks **head);
 
 //rules
 

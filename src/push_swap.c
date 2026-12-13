@@ -30,13 +30,22 @@ void	push_swap(int ac, char **av)
 		free(avint);
 		exit(1);
 	}
-	disorder = get_disorder(ac, avint);
 	head = allocate_and_fill_list(head, avint, ac);
 	printf("disorder is : [%.2f]\n", disorder);
-    if (disorder < 0.2)
-		simple(&head);
-	else if (disorder < 0.5)
-		medium(&head);
+	if (ac == 3)
+		sort_2(&head);
+	else if (ac == 4)
+		sort_3(&head);
 	else
-		complex(&head);
+	{
+		disorder = get_disorder(ac, avint);
+    	if (disorder < 0.2)
+			simple(&head);
+		else if (disorder < 0.5)
+			medium(&head);
+		else
+			complex(&head);
+	}
+	free(head);
+	free(avint);
 }
