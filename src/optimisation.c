@@ -1,3 +1,5 @@
+#include "push_swap.h"
+
 char *direct_cancellation(char *str)
 {
     int i;
