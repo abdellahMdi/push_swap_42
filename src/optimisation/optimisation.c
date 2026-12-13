@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:51 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/13 11:18:30 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:14:42 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,19 @@ static char *opt_cases(char *str, int *i)
 
 char *partial_cancellation(char *str)
 {
+    int i;
+
+    i = 0;
+    while (str[i] && str[i + 1] && str[i] != '$' && str[i + 1] != '$')
+    {
+        str = opt_cases(str, &i);
+        i++;
+    }
+    return (str);
+}
+
+char *operation_fusion(char *str)
+{
     char c;
     int i;
     int rm;
@@ -89,7 +102,6 @@ char *partial_cancellation(char *str)
             ft_memmove((void *)&(str[i + 1]), (void *)&(str[i + 2]), rm);
             ft_memset(&str[i + rm + 1], '$', 1);
         }
-        str = opt_cases(str, &i);
         i++;
     }
     return (str);
@@ -179,7 +191,7 @@ char *optimisation_rules(char *str)
         str = partial_cancellation(str);
         str = push_reductions(str);
         str = multi_push_reductions(str);
-        str = partial_cancellation(str);
+        str = operation_fusion(str);
         new_len = ft_calc_ops(str);
     }
     return (str);
