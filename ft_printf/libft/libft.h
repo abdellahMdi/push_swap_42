@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:29:26 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/09 14:12:07 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:59:00 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ typedef struct s_stack
 	long	num;
 	void	*prev;
 	void	*next;
+	size_t	index;
 }			t_stack;
 
 int			ft_isalpha(int c);

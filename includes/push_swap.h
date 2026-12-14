@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/13 07:58:14 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:58:40 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,13 @@ typedef struct s_stacks
     t_stack	*b;
     char	*operations;
 } t_stacks;
+
+typedef struct s_chunks
+{
+    size_t  i;
+    size_t  min;
+    size_t  max;
+}   t_chunks;
 
 
     // get disorder
