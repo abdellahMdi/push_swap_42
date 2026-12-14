@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 12:38:22 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:01:07 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,9 +64,9 @@ void	push_swap(int ac, char **av)
     	// if (disorder < 0.2)
 		// 	simple(&head);
 		// else if (disorder < 0.5)
-			medium(&head);
+			// medium(&head);
 		// else
-		// 	complex(&head);
+			complex(&head);
 	}
 	ft_lstclear(&head->a, no_free);
 	ft_lstclear(&head->b, no_free);

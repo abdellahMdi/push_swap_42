@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 13:48:48 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:38:12 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ typedef struct s_stacks
 
 typedef struct s_chunks
 {
-    size_t  i;
     size_t  min;
     size_t  max;
 }   t_chunks;
