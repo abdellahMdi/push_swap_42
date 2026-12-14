@@ -6,25 +6,35 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/13 07:58:31 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:01:07 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stacks	*allocate_and_fill_list(t_stacks *head, long	*avint, int ac)
+t_stacks	*allocate_and_fill_list(t_stacks *head, long *avint, int ac)
 {
 	int	i;
-
+	size_t	size;
+	size_t	n;
+	
 	head = malloc(sizeof(t_stacks));
 	if (!head)
 		return (NULL);
-	head->operations = malloc(50000);
-	ft_memset(head->operations, '$', 50000);
+	n = ac - 1;
+	size = (2 * n) + (2 *((n * n) / 4));
+	head->operations = malloc(size + 1);
+	ft_memset(head->operations, '$', size);
+	// head->operations[size + 1] = 0;
 	i = -1;
 	while (++i < ac - 1)
 		ft_lstadd_back(&(head)->a, ft_lstnew(&avint[i]));
 	return (head);
+}
+
+void	no_free(void *content)
+{
+	(void)content;
 }
 
 void	push_swap(int ac, char **av)
@@ -43,7 +53,6 @@ void	push_swap(int ac, char **av)
 		exit(1);
 	}
 	head = allocate_and_fill_list(head, avint, ac);
-	printf("disorder is : [%.2f]\n", disorder);
 	if (ac == 3)
 		sort_2(&head);
 	else if (ac == 4)
@@ -51,13 +60,17 @@ void	push_swap(int ac, char **av)
 	else
 	{
 		disorder = get_disorder(ac, avint);
-    	if (disorder < 0.2)
-			simple(&head);
-		else if (disorder < 0.5)
-			medium(&head);
-		else
+		// // printf("disorder is : [%.2f]\n", disorder);
+    	// if (disorder < 0.2)
+		// 	simple(&head);
+		// else if (disorder < 0.5)
+			// medium(&head);
+		// else
 			complex(&head);
 	}
+	ft_lstclear(&head->a, no_free);
+	ft_lstclear(&head->b, no_free);
+	free(head->operations);
 	free(head);
 	free(avint);
 }

@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/13 07:58:14 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:38:12 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,12 @@ typedef struct s_stacks
     char	*operations;
 } t_stacks;
 
+typedef struct s_chunks
+{
+    size_t  min;
+    size_t  max;
+}   t_chunks;
+
 
     // get disorder
 long	*convert_to_int(int ac, char **av);
@@ -60,9 +66,12 @@ void    medium(t_stacks **head);
 void    complex(t_stacks **head);
 
     // push_swap && sorting
-void	push_swap(int ac, char **av);
-void    sort_2(t_stacks **head);
-void    sort_3(t_stacks **head);
+void	    push_swap(int ac, char **av);
+t_chunks    **chunks_create(size_t n, size_t number_of_chunks);
+void	    set_index(t_stacks **head);
+void	    chunks_sort(t_stacks **head);
+void        sort_2(t_stacks **head);
+void        sort_3(t_stacks **head);
 
 //rules
 
