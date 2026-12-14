@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bench.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:37:33 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/13 07:57:42 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:54:48 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,13 @@ int ft_calc_ops(char *str)
     if (!str)
         return (0);
     i = 0;
+    count = 0;
     while ((str[i] >= 49 && str[i] <= 57) || str[i] == 'a' || str[i] == 'b')
     {
         count++;
         i++;
     }
-    if (str[i] != '$' && str[i] == '\0')
+    if (str[i] != '$' && str[i] != '\0')
         return (0);
     return (count);
 }
