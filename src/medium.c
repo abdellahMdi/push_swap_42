@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:04:56 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 11:58:10 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:22:42 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	ft_sqrt(int nb)
 			return (i);
 		i++;
 	}
-	return (0);
+	return (i);
 }
 
 void    chunks_sort(t_stacks **head)
@@ -102,10 +102,14 @@ void    chunks_sort(t_stacks **head)
             if (a->index >= chunks[i]->min && a->index <= chunks[i]->max)
 			{
 				pb(head);
+				ft_printf("pb\n");
 				count--;
 			}
 			else
+			{
 				ra(head);
+				ft_printf("ra\n");
+			}
 		}
 		i++;
     }
@@ -130,12 +134,23 @@ void    chunks_sort(t_stacks **head)
 		cost_rb	= pos;
 		cost_rrb = size_of_b - pos;
 		if (cost_rb <= cost_rrb)
+		{	
 			while (cost_rb--)
+			{
 				rb(head);
+				ft_printf("rb\n");
+			}
+		}
 		else
+		{
 			while (cost_rrb--)
+			{
 				rrb(head);
+				ft_printf("rrb");
+			}
+		}
 		pa(head);
+		ft_printf("pa\n");
 		b = (*head)->b;
 	}
 	i = 0;

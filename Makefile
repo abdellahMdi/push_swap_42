@@ -17,7 +17,7 @@ SRC = src/check_input.c \
       src/medium.c \
       src/complex.c \
       src/push_swap.c \
-	  src/opimisation.c \
+	  src/optimisation.c \
 	  src/sort_2.c \
 	  src/sort_3.c \
 	  src/ft_bench.c 

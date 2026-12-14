@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/13 07:58:31 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:24:32 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ void	push_swap(int ac, char **av)
 		exit(1);
 	}
 	head = allocate_and_fill_list(head, avint, ac);
-	printf("disorder is : [%.2f]\n", disorder);
 	if (ac == 3)
 		sort_2(&head);
 	else if (ac == 4)
@@ -51,6 +50,7 @@ void	push_swap(int ac, char **av)
 	else
 	{
 		disorder = get_disorder(ac, avint);
+		// printf("disorder is : [%.2f]\n", disorder);
     	if (disorder < 0.2)
 			simple(&head);
 		else if (disorder < 0.5)
