@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:18:27 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/08 17:50:39 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:39:58 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static t_stack	*ft_free_error(t_stack **head, t_stack *tmp, void *res,
 	free(tmp);
 	if (res)
 		del(res);
-	ft_lstclear(head, del);
+	ft_lstclear(head);
 	return (NULL);
 }
 
