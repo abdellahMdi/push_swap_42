@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 16:38:12 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:25:45 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ typedef struct s_chunks
     size_t  max;
 }   t_chunks;
 
-
     // get disorder
 long	*convert_to_int(int ac, char **av);
 float	get_disorder(int ac, long *av);
@@ -59,11 +58,12 @@ float	get_disorder(int ac, long *av);
 int	check_input(int ac, char **av);
 int	check_is_dup(int ac, long *avint);
 int	check_is_int(int ac, long *avint);
+char **string_handler(int ac, char **av);
 
     //all the algo
 void	simple(t_stacks **head);
 void    medium(t_stacks **head);
-void    complex(t_stacks **head);
+void    complexe(t_stacks **head);
 
     // push_swap && sorting
 void	    push_swap(int ac, char **av);

@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:29:26 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 11:59:00 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:38:33 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ int			ft_lstsize(t_stack *lst);
 t_stack		*ft_lstlast(t_stack *lst);
 void		ft_lstadd_back(t_stack **lst, t_stack *new);
 void		ft_lstdelone(t_stack *lst, void (*del)(void *));
-void		ft_lstclear(t_stack **lst, void (*del)(void *));
+void		ft_lstclear(t_stack **lst);
 void		ft_lstiter(t_stack *lst, void (*f)(void *));
 t_stack		*ft_lstmap(t_stack *lst, void *(*f)(void *), void (*del)(void *));
 #endif

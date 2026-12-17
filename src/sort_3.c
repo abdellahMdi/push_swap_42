@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 06:38:56 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/13 07:13:36 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/15 09:07:09 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void    sort_3(t_stacks **head)
     node2 = (*head)->a->next;
     node3 = node2->next;
 
-    if (node1->num > node2->next)
+    if (node1->num > node2->num)
     {
         if (node2->num > node3->num)
         {

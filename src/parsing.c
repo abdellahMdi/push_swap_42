@@ -7,10 +7,10 @@ char **string_handler(int ac, char **av)
     size_t i;
 
     i = 1;
-    if (ft_strncmp(av[i], "--bench", 7))
+    if (!ft_memcmp(av[i], "--bench", 7))
         i++;
-    if (ft_strncmp(av[i], "--simple", 8) || ft_strncmp(av[i], "--medium", 8)
-        || ft_strncmp(av[i], "--complex", 9) || ft_strncmp(av[i], "--adaptive", 10))
+    if (!ft_memcmp(av[i], "--simple", 8) || !ft_memcmp(av[i], "--medium", 8)
+        || !ft_memcmp(av[i], "--complex", 9) || !ft_memcmp(av[i], "--adaptive", 10))
         i++;
     str = ft_strdup(av[i++]);
     while (i < ac && str)
@@ -23,6 +23,6 @@ char **string_handler(int ac, char **av)
         free(temp);
     }
     if (!str)
-        retrun (NULL);
+        return (NULL);
     return (ft_split(str, ' '));
 }

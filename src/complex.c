@@ -6,13 +6,13 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:07:10 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 17:20:36 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:25:15 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-size_t	partiton(t_stacks **head, size_t first_box, size_t last_box)
+size_t	partition(t_stacks **head, size_t first_box, size_t last_box)
 {
     size_t	pivot;
     size_t count;
@@ -56,7 +56,7 @@ void	quick_sort(t_stacks **head, t_chunks chunk)
     if (chunk.max <= chunk.min)
 		return ;
 	mid = 0;
-	mid = partiton(head, chunk.min, chunk.max);
+	mid = partition(head, chunk.min, chunk.max);
 	left.min = chunk.min;
 	left.max = mid;
 	right.min = mid + 1;
@@ -71,7 +71,7 @@ void	quick_sort(t_stacks **head, t_chunks chunk)
 	quick_sort(head, left);
 }
 
-void    complex(t_stacks **head)
+void    complexe(t_stacks **head)
 {
     t_chunks    chunk;
     

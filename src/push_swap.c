@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 17:01:07 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:24:34 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,10 @@ t_stacks	*allocate_and_fill_list(t_stacks *head, long *avint, int ac)
 	size = (2 * n) + (2 *((n * n) / 4));
 	head->operations = malloc(size + 1);
 	ft_memset(head->operations, '$', size);
-	// head->operations[size + 1] = 0;
 	i = -1;
 	while (++i < ac - 1)
 		ft_lstadd_back(&(head)->a, ft_lstnew(&avint[i]));
 	return (head);
-}
-
-void	no_free(void *content)
-{
-	(void)content;
 }
 
 void	push_swap(int ac, char **av)
@@ -42,11 +36,18 @@ void	push_swap(int ac, char **av)
 	double	disorder;
 	long	*avint;
 	t_stacks	*head;
+	char	**avclean;
+	int	i;
 
+	i = 0;
 	head = NULL;
-	if (!check_input(ac, av))
+	avclean = string_handler(ac, av);
+	while (avclean[i])
+		i++;
+	ac = i;
+	if (!check_input(ac, avclean))
 		exit(1);
-	avint = convert_to_int(ac, av);	
+	avint = convert_to_int(ac, avclean);	
 	if (!check_is_int(ac, avint) || !check_is_dup(ac, avint))
 	{
 		free(avint);
@@ -60,16 +61,15 @@ void	push_swap(int ac, char **av)
 	else
 	{
 		disorder = get_disorder(ac, avint);
-		// // printf("disorder is : [%.2f]\n", disorder);
-    	// if (disorder < 0.2)
-		// 	simple(&head);
-		// else if (disorder < 0.5)
-			// medium(&head);
-		// else
-			complex(&head);
+		if (disorder < 0.2)
+			simple(&head);
+		else if (disorder < 0.5)
+			medium(&head);
+		else
+			complexe(&head);
 	}
-	ft_lstclear(&head->a, no_free);
-	ft_lstclear(&head->b, no_free);
+	ft_lstclear(&head->a);
+	ft_lstclear(&head->b);
 	free(head->operations);
 	free(head);
 	free(avint);
