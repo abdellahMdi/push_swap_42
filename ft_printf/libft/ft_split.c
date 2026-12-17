@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:24:09 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/17 14:53:06 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:11:55 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,14 @@ static int	is_sep(char c, char *sep)
 	int i;
 
 	i = 0;
-	while (c != sep[i])
-		i++;
-	if (c == sep[i])
+	if (!sep)
+		return(0);
+	while (sep[i])
+	{
+		if (c == sep[i])
 		return (1);
+		i++;
+	}
 	return (0);
 }
 
