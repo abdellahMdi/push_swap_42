@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/17 14:24:34 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:56:29 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +39,16 @@ void	push_swap(int ac, char **av)
 	char	**avclean;
 	int	i;
 
+	if (ac < 2)
+		exit(1);
 	i = 0;
 	head = NULL;
 	avclean = string_handler(ac, av);
 	while (avclean[i])
 		i++;
-	ac = i;
-	if (!check_input(ac, avclean))
+	if (!check_input(i, avclean))
 		exit(1);
-	avint = convert_to_int(ac, avclean);	
+	avint = convert_to_int(i, avclean);	
 	if (!check_is_int(ac, avint) || !check_is_dup(ac, avint))
 	{
 		free(avint);
