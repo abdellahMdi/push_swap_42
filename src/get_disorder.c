@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:17 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/13 08:09:23 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:17:11 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,9 @@ long	*convert_to_int(int ac, char **av)
 	if (!avint)
 		return (NULL);
 	i = 0;
-	while (i < ac - 1)
+	while (i < ac)
 	{
-		avint[i] = ft_atoi(av[i + 1]);
+		avint[i] = ft_atoi(av[i]);
 		i++;
 	}
 	return (avint);

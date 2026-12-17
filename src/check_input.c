@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:11:58 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/17 14:52:21 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:38:44 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,10 @@ int	check_is_int(int ac, long *avint)
 	int	i;
 
 	i = 0;
-	while (i < ac - 1)
+	while (i < ac)
 	{
 		if (avint[i] > 2147483647 || avint[i] < -2147483648)
-		{
-			write(2, "Error\n", 6);
 			return (0);
-		}
 		i++;
 	}
 	return (1);
@@ -51,14 +48,11 @@ int	check_input(int ac, char **av)
 {
 	int	i;
 
-	i = 1;
+	i = 0;
 	while (i < ac)
 	{
 		if (!is_integer(av[i]))
-		{
-			write(2, "Error\n", 6);
 			return (0);
-		}
 		i++;
 	}
 	return (1);
@@ -71,7 +65,7 @@ int	is_dup(int number, long *avint, int ac)
 
 	count = 0;
 	i = 0;
-	while (i < ac - 1)
+	while (i < ac)
 	{
 		if (number == avint[i])
 			count++;
@@ -87,13 +81,10 @@ int	check_is_dup(int ac, long *avint)
 	int	i;
 
 	i = 0;
-	while (i < ac - 1)
+	while (i < ac)
 	{
 		if (is_dup(avint[i], avint, ac))
-		{
-			write(2, "Error\n", 6);
 			return (0);
-		}
 		i++;
 	}
 	return (1);
