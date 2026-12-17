@@ -3,23 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:24:09 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/10/22 09:24:10 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:53:06 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	is_sep(char c, char sep)
+static int	is_sep(char c, char *sep)
 {
-	if (c == sep)
+	int i;
+
+	i = 0;
+	while (c != sep[i])
+		i++;
+	if (c == sep[i])
 		return (1);
 	return (0);
 }
 
-static int	count_word(char const *s, char c)
+static int	count_word(char const *s, char *c)
 {
 	int	count;
 
@@ -38,7 +43,7 @@ static int	count_word(char const *s, char c)
 	return (count);
 }
 
-static int	count_char(char const *s, char c)
+static int	count_char(char const *s, char *c)
 {
 	int	count;
 
@@ -53,7 +58,7 @@ static int	count_char(char const *s, char c)
 	return (count);
 }
 
-static void	copy_word(char *s, char const **as, char c)
+static void	copy_word(char *s, char const **as, char *c)
 {
 	while (**as && is_sep(**as, c))
 		(*as)++;
@@ -65,7 +70,7 @@ static void	copy_word(char *s, char const **as, char c)
 	*s = '\0';
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(char const *s, char *c)
 {
 	char	**p;
 	size_t	i;

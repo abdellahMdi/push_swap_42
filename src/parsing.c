@@ -5,6 +5,7 @@ char **string_handler(int ac, char **av)
     char *str;
     char *temp;
     size_t i;
+		char *set;
 
     i = 1;
     if (!ft_memcmp(av[i], "--bench", 7))
@@ -24,5 +25,6 @@ char **string_handler(int ac, char **av)
     }
     if (!str)
         return (NULL);
-    return (ft_split(str, ' '));
+		set = " \n\t\a\b\v\f\r";
+    return (ft_split(str, set));
 }
