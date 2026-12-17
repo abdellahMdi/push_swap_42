@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:00:01 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/12 15:01:17 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:34:46 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,8 @@ void	selection_sort(t_stacks **head)
 	}
 }
 
-void	simple(t_stacks **head)
+char	*simple(t_stacks **head)
 {
 	selection_sort(head);
+	return ("Simple");
 }

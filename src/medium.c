@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:04:56 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 13:39:25 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:35:38 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    medium(t_stacks **head)
+char    *medium(t_stacks **head)
 {
     chunks_sort(head);
+		return ("Medium");
 }

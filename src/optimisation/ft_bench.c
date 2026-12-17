@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:37:33 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/13 10:54:48 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:19:14 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,47 @@ char *ft_complexity(int disorder, char strat)
     else
         return (NULL);
 }
+
+void check_char(char c)
+{
+	if (c == '1')
+			ft_printf("sa\n");
+		else if (c == '2')
+			ft_printf("sb\n");
+		else if (c == '3')
+			ft_printf("ss\n");
+		else if (c == '4')
+			ft_printf("ra\n");
+		else if (c == '5')
+			ft_printf("rb\n");
+		else if (c == '6')
+			ft_printf("rr\n");
+		else if (c == '7')
+			ft_printf("rra\n");
+		else if (c == '8')
+			ft_printf("rrb\n");
+		else if (c == '9')
+			ft_printf("rrr\n");
+		else if (c == 'a')
+			ft_printf("pa\n");
+		else if (c == 'b')
+			ft_printf("pb\n");
+		else
+			ft_printf("error\n");
+}
+
+void print_operations(char *str)
+{
+	int i;
+
+	i = 0;
+	while (str[i] && str[i] != '$')
+	{
+		check_char(str[i]);
+		i++;
+	}
+}
+
 void ft_bench(t_stacks **stacks, int disorder,char *strat)
 {
     char *simbol;

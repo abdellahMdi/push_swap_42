@@ -6,18 +6,18 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:17 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/17 16:17:11 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:43:05 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	get_disorder(int ac, long *av)
+int	get_disorder(int ac, long *av)
 {
 	int		i;
 	int		j;
 	size_t	mistakes;
-	float	res;
+	int	res;
 
 	i = 0;
 	mistakes = 0;
@@ -33,7 +33,7 @@ float	get_disorder(int ac, long *av)
 		i++;
 	}
 	ac--;
-	res = (double)mistakes / ((ac * (ac - 1)) / 2);
+	res = (mistakes / ((ac * (ac - 1)) / 2)) * 10000;
 	return (res);
 }
 

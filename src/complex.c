@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:07:10 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/17 14:25:15 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:36:39 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,12 +71,13 @@ void	quick_sort(t_stacks **head, t_chunks chunk)
 	quick_sort(head, left);
 }
 
-void    complexe(t_stacks **head)
+char    *complexe(t_stacks **head)
 {
-    t_chunks    chunk;
+  t_chunks    chunk;
     
 	set_index(head);
 	chunk.min = 0;
 	chunk.max = ft_lstsize((*head)->a) - 1;
-    quick_sort(head, chunk);
+  quick_sort(head, chunk);
+	return ("Complex");
 }
