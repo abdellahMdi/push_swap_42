@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:17 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/18 15:42:55 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:15:45 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,7 @@ int	get_disorder(int ac, long *av)
 		}
 		i++;
 	}
-	ac *= 10000;
-	res = (mistakes / ((ac * (ac - 1)) / 2));
+	res = (mistakes / (ac * (ac - 1)  / 2));
 	return (res);
 }
 

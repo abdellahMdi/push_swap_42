@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:37:33 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/18 15:51:29 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:17:28 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,18 +55,18 @@ char *ft_complexity(int disorder, char *strat)
 {
     if (!ft_strncmp(strat, "Adaptive", 9))
     {
-        if (disorder >= 500)
+        if (disorder >= 5000)
             return ("nlog(n)");
-        else if (disorder >= 200)
+        else if (disorder >= 2000)
             return ("n\u221An");
         else
             return ("n\u00b2");
     }
     else if (!ft_strncmp(strat,"Simple", 7))
         return ("n\u00b2");
-    else if (ft_strncmp(strat, "Medium", 7))
+    else if (!ft_strncmp(strat, "Medium", 7))
         return ("n\u221An");
-    else if (ft_strncmp(strat, "Complex", 8))
+    else if (!ft_strncmp(strat, "Complex", 8))
         return ("nlog(n)");
     else
         return (NULL);
@@ -114,7 +114,7 @@ void print_operations(char *str)
 
 void ft_bench(t_stacks **stacks, int disorder,char *strat)
 {
-    if (stacks == NULL || (*stacks) == NULL || disorder > 1000 || strat == NULL)
+    if (stacks == NULL || (*stacks) == NULL || disorder > 10000 || strat == NULL)
         return ;
     ft_printf("[bench] disorder:  %d.%d%%\n", (disorder / 100),(disorder % 100));
     ft_printf("[bench] strategy: %s / %s\n", strat, ft_complexity(disorder, strat));
