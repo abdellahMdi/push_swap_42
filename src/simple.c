@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:00:01 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/18 12:11:54 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:45:02 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,10 +91,7 @@ void	selection_sort(t_stacks **head)
 	}
 	size = ft_lstsize((*head)->b);
 	while (size--)
-	{
 		pa(head);
-		ft_printf("pa\n");
-	}
 }
 
 char	*simple(t_stacks **head)
