@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:07:10 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/17 22:36:39 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:09:11 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,24 +25,17 @@ size_t	partition(t_stacks **head, size_t first_box, size_t last_box)
     while (count)
     {
 		a = (*head)->a; 
-        if (a->index <= pivot)
-        {
+		if (a->index <= pivot)
 			pb(head);
-			ft_printf("pb\n");
-		}
 		else
 		{
 			ra(head);
-			ft_printf("ra\n");
 			rot++;
 		}
 		count--;
 	}
 	while (rot--)
-	{
 		rra(head);
-		ft_printf("rra\n");
-	}
 	return (pivot);
 }
 
@@ -64,10 +57,7 @@ void	quick_sort(t_stacks **head, t_chunks chunk)
 	quick_sort(head, right);
 	i = left.max - left.min + 1;
 	while (i--)
-	{
 		pa(head);
-		ft_printf("pa\n");
-	}
 	quick_sort(head, left);
 }
 

@@ -17,12 +17,14 @@ SRC = src/check_input.c \
       src/medium.c \
       src/complex.c \
       src/push_swap.c \
-	  src/sort_2.c \
-	  src/sort_3.c \
-	  src/chunks_sort.c \
-	  src/chunks_utlis.c \
-	  src/parsing.c 
-
+      src/sort_2.c \
+      src/sort_3.c \
+      src/chunks_sort.c \
+      src/chunks_utlis.c \
+      src/parsing.c \
+      src/optimisation/ft_bench.c \
+      src/optimisation/optimisation.c \
+      src/adaptive.c
 OBJ = $(SRC:.c=.o)
 
 all : $(NAME)

@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:00:01 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/17 22:34:46 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:11:54 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,8 @@ void	insertion_sort(t_stacks **head)
 			if (tmp->num < tmp2->num)
 			{
 					while (pos--)
-					{
 						pb(head);
-						ft_printf("pb\n");
-					}
 			sa(head);
-			ft_printf("sa\n");
 			}
 			tmp = tmp->next;
 		}
@@ -47,10 +43,7 @@ void	insertion_sort(t_stacks **head)
 	}
 	size = ft_lstsize((*head)->b);
 	while (size--)
-	{
 		pa(head);
-		ft_printf("pa\n");
-	}
 }
 
 void	selection_sort(t_stacks **head)
@@ -85,22 +78,15 @@ void	selection_sort(t_stacks **head)
 		if (min_pos <= pos / 2)
 		{
 			while (min_pos--)
-			{
 				ra(head);
-				ft_printf("ra\n");
-			}
 		}
 		else
 		{
 			t = pos - min_pos;
 			while (t--)
-			{
 				rra(head);
-				ft_printf("rra\n");
-			}
 		}
 		pb(head);
-		ft_printf("pb\n");
 		size--;
 	}
 	size = ft_lstsize((*head)->b);

@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:51 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/13 13:14:42 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:33:26 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,75 +75,6 @@ char *partial_cancellation(char *str)
     while (str[i] && str[i + 1] && str[i] != '$' && str[i + 1] != '$')
     {
         str = opt_cases(str, &i);
-        i++;
-    }
-    return (str);
-}
-
-char *operation_fusion(char *str)
-{
-    char c;
-    int i;
-    int rm;
-
-    i = 0;
-    while (str[i] && str[i + 1] && str[i] != '$' && str[i + 1] != '$')
-    {
-        c = str[i];
-        if ((str[i] == '4' && str[i + 1] == '5') || (str[i] == '5' && str[i + 1] == '4'))
-            str[i] = '6';
-        else if ((str[i] == '7' && str[i + 1] == '8') || (str[i] == '8' && str[i + 1] == '7'))
-            str[i] = '9';
-        else if ((str[i] == '1' && str[i + 1] == '2') || (str[i] == '2' && str[i + 1] == '1'))
-            str[i] = '3';
-        if (str[i] != c)
-        {
-            rm = ft_calc_ops(&str[i + 2]);
-            ft_memmove((void *)&(str[i + 1]), (void *)&(str[i + 2]), rm);
-            ft_memset(&str[i + rm + 1], '$', 1);
-        }
-        i++;
-    }
-    return (str);
-}
-
-char *push_reductions(char *str)
-{
-    char c;
-    int i;
-    int rm;
-
-    i = 0;
-    while (str[i] && str[i + 1] && str[i + 2] && str[i] != '$' && str[i + 1] != '$' && str[i + 2] != '$')
-    {
-        c = str[i];
-        if (str[i] == '4' && str[i + 1] == 'b' && str[i + 2] == '7')
-        {
-            str[i] = '1';
-            str[i + 1] = 'b';
-        }
-        else if (str[i] == '5' && str[i + 1] == 'a' && str[i + 2] == '8')
-        {
-            str[i] = '2';
-            str[i + 1] = 'a';
-        }
-        else if (str[i] == '4' && str[i + 1] == 'a' && str[i + 2] == '7')
-        {
-            str[i] = 'a';
-            str[i + 1] = '1';
-        }
-        else if (str[i] == '5' && str[i + 1] == 'b' && str[i + 2] == '8')
-        {
-            str[i] = 'b';
-            str[i + 1] = '2';
-        }
-        if (str[i] != c)
-        {
-            rm = ft_calc_ops(&str[i + 3]);
-            ft_memmove((void *)&(str[i + 2]), (void *)&(str[i + 3]), rm);
-            ft_memset(&str[i + rm + 2], '$', 1);
-            i--;
-        }
         i++;
     }
     return (str);

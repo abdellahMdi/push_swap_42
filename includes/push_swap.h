@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/17 16:08:26 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:51:12 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,21 +50,42 @@ typedef struct s_chunks
     size_t  max;
 }   t_chunks;
 
+    //chunk_sort
+    int	ft_sqrt(int nb);
+
+    // bench
+    void print_operations(char *str);
+    void ft_bench(t_stacks **stacks, int disorder,char *strat);
+
+    //exit
+    void	free_split(char	**avclean);
+    void	error_exit(char **avclean, long *avint);
+
     // get disorder
-long	*convert_to_int(int ac, char **av);
-float	get_disorder(int ac, long *av);
+long    *convert_to_int(int ac, char **av);
+int get_disorder(int ac, long *av);
+
+    //optimisation
+char *operation_fusion(char *str);
+char *push_reductions(char *str);
+int ft_calc_ops(char *str);
+char *optimisation_rules(char *str);
+
+    // convert_args
+long    *convert_args(int ac, char **av);
 
     //check inputs
 int	check_input(int ac, char **av);
 int	check_is_dup(int ac, long *avint);
 int	check_is_int(int ac, long *avint);
 char **string_handler(int ac, char **av);
+void	check_invalid_args(int ac, char **av);
 
     //all the algo
-void	simple(t_stacks **head);
-void    medium(t_stacks **head);
-void    complexe(t_stacks **head);
-
+char	*simple(t_stacks **head);
+char	*medium(t_stacks **head);
+char	*complexe(t_stacks **head);
+char	*adaptive_mode(long *avint, t_stacks **head, int i);
     // push_swap && sorting
 void	    push_swap(int ac, char **av);
 t_chunks    **chunks_create(size_t n, size_t number_of_chunks);

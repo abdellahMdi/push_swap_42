@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bench.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:37:33 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/17 21:19:14 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:10:00 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int ft_calc_symbol(char *str, char c)
     int count;
     int i;
 
+    count = 0;
     if (!str || c == 0)
         return (0);
     i = 0;
@@ -50,9 +51,9 @@ int ft_calc_symbol(char *str, char c)
     return (count);
 }
 
-char *ft_complexity(int disorder, char strat)
+char *ft_complexity(int disorder, char *strat)
 {
-    if (strat == "Adaptive")
+    if (!ft_strncmp(strat, "Adaptive", 9))
     {
         if (disorder >= 500)
             return ("nlog(n)");
@@ -61,11 +62,11 @@ char *ft_complexity(int disorder, char strat)
         else
             return ("n\u00b2");
     }
-    else if (strat == "Simple")
+    else if (!ft_strncmp(strat,"Simple", 7))
         return ("n\u00b2");
-    else if (strat == "Medium")
+    else if (ft_strncmp(strat, "Medium", 7))
         return ("n\u221An");
-    else if (strat == "Complex")
+    else if (ft_strncmp(strat, "Complex", 8))
         return ("nlog(n)");
     else
         return (NULL);
@@ -113,12 +114,11 @@ void print_operations(char *str)
 
 void ft_bench(t_stacks **stacks, int disorder,char *strat)
 {
-    char *simbol;
     if (stacks == NULL || (*stacks) == NULL || disorder > 1000 || strat == NULL)
         return ;
-    ft_printf("[bench] disorder:  %d.%d%%", (disorder / 100),(disorder % 100));
-    ft_printf("[bench] strategy: %s / %s", strat, ft_complexity(disorder, strat));
-    ft_printf("[bench] total_ops: %i", ft_calc_ops((*stacks)->operations));
-    ft_printf("[bench] sa:\t%i sb:\t%i ss:\t%i pa:\t%i pb:\t%i", ft_calc_symbol((*stacks)->operations, '1'), ft_calc_symbol((*stacks)->operations, '2'), ft_calc_symbol((*stacks)->operations, '3'), ft_calc_symbol((*stacks)->operations, 'a'), ft_calc_symbol((*stacks)->operations, 'b'));
-    ft_printf("[bench] ra:\t%i rb:\t%i rr:\t%i rra:\t%i rrb:\t%i rrr:\t%i", ft_calc_symbol((*stacks)->operations, '4'), ft_calc_symbol((*stacks)->operations, '5'), ft_calc_symbol((*stacks)->operations, '6'), ft_calc_symbol((*stacks)->operations, '7'), ft_calc_symbol((*stacks)->operations, '8'), ft_calc_symbol((*stacks)->operations, '9'));
+    ft_printf("[bench] disorder:  %d.%d%%\n", (disorder / 100),(disorder % 100));
+    ft_printf("[bench] strategy: %s / %s\n", strat, ft_complexity(disorder, strat));
+    ft_printf("[bench] total_ops: %i\n", ft_calc_ops((*stacks)->operations));
+    ft_printf("[bench] sa:\t%i sb:\t%i ss:\t%i pa:\t%i pb:\t%i\n", ft_calc_symbol((*stacks)->operations, '1'), ft_calc_symbol((*stacks)->operations, '2'), ft_calc_symbol((*stacks)->operations, '3'), ft_calc_symbol((*stacks)->operations, 'a'), ft_calc_symbol((*stacks)->operations, 'b'));
+    ft_printf("[bench] ra:\t%i rb:\t%i rr:\t%i rra:\t%i rrb:\t%i rrr:\t%i\n", ft_calc_symbol((*stacks)->operations, '4'), ft_calc_symbol((*stacks)->operations, '5'), ft_calc_symbol((*stacks)->operations, '6'), ft_calc_symbol((*stacks)->operations, '7'), ft_calc_symbol((*stacks)->operations, '8'), ft_calc_symbol((*stacks)->operations, '9'));
 }

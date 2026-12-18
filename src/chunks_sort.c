@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 13:39:54 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/14 13:43:36 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:08:28 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,10 @@ static void	push_chunks_to_b(t_stacks **head, t_chunks **chunks)
 			if (a->index >= chunks[i]->min && a->index <= chunks[i]->max)
 			{
 				pb(head);
-				ft_printf("pb\n");
 				count--;
 			}
 			else
-			{
 				ra(head);
-				ft_printf("ra\n");
-			}
 		}
 		i++;
 	}
@@ -73,18 +69,12 @@ static void	rotate_b(t_stacks **head, size_t pos)
 	if (cost_rb <= cost_rrb)
 	{
 		while (cost_rb--)
-		{
 			rb(head);
-			ft_printf("rb\n");
-		}
 	}
 	else
 	{
 		while (cost_rrb--)
-		{
 			rrb(head);
-			ft_printf("rrb\n");
-		}
 	}
 }
 
@@ -97,7 +87,6 @@ static void	push_back_to_a(t_stacks **head)
 	{
 		rotate_b(head, find_max_pos(b));
 		pa(head);
-		ft_printf("pa\n");
 		b = (*head)->b;
 	}
 }
