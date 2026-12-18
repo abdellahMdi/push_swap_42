@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bench.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:37:33 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/18 12:10:00 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:51:29 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,13 @@ int ft_calc_symbol(char *str, char c)
     if (!str || c == 0)
         return (0);
     i = 0;
-    while (str[i])
+    while (str[i] && str[i] != '$')
     {
         if (str[i] == c)
             count++;
         i++;
     }
-    if (str[i] != '$' && str[i] == '\0')
+    if (str[i] != '$' && str[i] != '\0')
         return (0);
     return (count);
 }
@@ -119,6 +119,6 @@ void ft_bench(t_stacks **stacks, int disorder,char *strat)
     ft_printf("[bench] disorder:  %d.%d%%\n", (disorder / 100),(disorder % 100));
     ft_printf("[bench] strategy: %s / %s\n", strat, ft_complexity(disorder, strat));
     ft_printf("[bench] total_ops: %i\n", ft_calc_ops((*stacks)->operations));
-    ft_printf("[bench] sa:\t%i sb:\t%i ss:\t%i pa:\t%i pb:\t%i\n", ft_calc_symbol((*stacks)->operations, '1'), ft_calc_symbol((*stacks)->operations, '2'), ft_calc_symbol((*stacks)->operations, '3'), ft_calc_symbol((*stacks)->operations, 'a'), ft_calc_symbol((*stacks)->operations, 'b'));
-    ft_printf("[bench] ra:\t%i rb:\t%i rr:\t%i rra:\t%i rrb:\t%i rrr:\t%i\n", ft_calc_symbol((*stacks)->operations, '4'), ft_calc_symbol((*stacks)->operations, '5'), ft_calc_symbol((*stacks)->operations, '6'), ft_calc_symbol((*stacks)->operations, '7'), ft_calc_symbol((*stacks)->operations, '8'), ft_calc_symbol((*stacks)->operations, '9'));
+    ft_printf("[bench] sa: %-5isb: %-5iss: %-5ipa: %-5ipb: %-5i\n", ft_calc_symbol((*stacks)->operations, '1'), ft_calc_symbol((*stacks)->operations, '2'), ft_calc_symbol((*stacks)->operations, '3'), ft_calc_symbol((*stacks)->operations, 'a'), ft_calc_symbol((*stacks)->operations, 'b'));
+    ft_printf("[bench] ra: %-5irb: %-5irr: %-5irra: %-5irrb: %-5irrr: %-5i\n", ft_calc_symbol((*stacks)->operations, '4'), ft_calc_symbol((*stacks)->operations, '5'), ft_calc_symbol((*stacks)->operations, '6'), ft_calc_symbol((*stacks)->operations, '7'), ft_calc_symbol((*stacks)->operations, '8'), ft_calc_symbol((*stacks)->operations, '9'));
 }

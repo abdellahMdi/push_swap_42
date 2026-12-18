@@ -30,7 +30,7 @@ OBJ = $(SRC:.c=.o)
 all : $(NAME)
 
 $(LIB) : $(OBJ)
-	$(MAKE) -C ft_printf
+	$(MAKE) bonus -C ft_printf
 	cp $(LIBFTPRINTF) $(LIB)
 	ar rcs $(LIB)  $(OBJ)
 

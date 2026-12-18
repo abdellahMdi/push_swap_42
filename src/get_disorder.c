@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_disorder.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:17 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/18 12:23:41 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:42:55 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,12 @@ int	get_disorder(int ac, long *av)
 		while (j < ac - 1)
 		{
 			if (av[i] > av[j])
-				mistakes++;
+				mistakes += 10000;
 			j++;
 		}
 		i++;
 	}
-	ac--;
 	ac *= 10000;
-	mistakes *= 10000;
 	res = (mistakes / ((ac * (ac - 1)) / 2));
 	return (res);
 }
