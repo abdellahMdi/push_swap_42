@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/18 12:03:55 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:31:34 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	free_split(char	**avclean)
+void	free_split(char **avclean)
 {
 	int	i;
 
@@ -33,10 +33,10 @@ void	error_exit(char **avclean, long *avint)
 
 static t_stacks	*allocate_and_fill_list(long *avint, int n)
 {
-	int	i;
+	int			i;
 	t_stacks	*head;
-	size_t	size;
-	
+	size_t		size;
+
 	head = ft_calloc(1, sizeof(t_stacks));
 	if (!head)
 		error_exit(NULL, avint);
@@ -48,20 +48,21 @@ static t_stacks	*allocate_and_fill_list(long *avint, int n)
 	head->operations[size] = '\0';
 	i = -1;
 	while (++i < n)
-		ft_lstadd_back(&(head)->a, ft_lstnew(&avint[i]));	
+		ft_lstadd_back(&(head)->a, ft_lstnew(&avint[i]));
 	return (head);
 }
 
 void	check_invalid_args(int ac, char **av)
 {
 	int	i;
-	int counter;
+	int	counter;
 
 	i = 1;
 	while (i < ac)
 	{
 		counter = 0;
-		while ((av[i][counter] <= 13 && av[i][counter] >= 7) || av[i][counter] == ' ' || !av[i][counter])
+		while ((av[i][counter] <= 13 && av[i][counter] >= 7)
+			|| av[i][counter] == ' ' || !av[i][counter])
 		{
 			if (!av[i][counter])
 				error_exit(NULL, NULL);
@@ -71,15 +72,18 @@ void	check_invalid_args(int ac, char **av)
 	}
 }
 
-char	*choose_sorting(char **av, long *avint, t_stacks	**head, int i)
+char	*choose_sorting(char **av, long *avint, t_stacks **head, int i)
 {
 	if (i > 3)
 	{
-		if (!ft_strncmp(av[1], "--simple", 9) || !ft_strncmp(av[2], "--simple", 9))
+		if (!ft_strncmp(av[1], "--simple", 9) || !ft_strncmp(av[2], "--simple",
+				9))
 			return (simple(head));
-		else if (!ft_strncmp(av[1], "--medium", 9) || !ft_strncmp(av[2], "--medium", 9))
+		else if (!ft_strncmp(av[1], "--medium", 9) || !ft_strncmp(av[2],
+				"--medium", 9))
 			return (medium(head));
-		else if (!ft_strncmp(av[1], "--complex", 10) || !ft_strncmp(av[2], "--complex", 10))
+		else if (!ft_strncmp(av[1], "--complex", 10) || !ft_strncmp(av[2],
+				"--complex", 10))
 			return (complexe(head));
 	}
 	return (adaptive_mode(avint, head, i));
@@ -87,11 +91,11 @@ char	*choose_sorting(char **av, long *avint, t_stacks	**head, int i)
 
 void	push_swap(int ac, char **av)
 {
-	long	*avint;
+	long		*avint;
 	t_stacks	*head;
-	char	*strat;
-	char	**avclean;
-	int	i;
+	char		*strat;
+	char		**avclean;
+	int			i;
 
 	i = 0;
 	avint = convert_args(ac, av);

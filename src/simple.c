@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:00:01 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/18 15:45:02 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:44:57 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,11 @@
 
 void	insertion_sort(t_stacks **head)
 {
-	t_stack *head2;
-	int	size;
-	t_stack *tmp;
-	int	pos;
-	t_stack *tmp2;
-
+	t_stack	*head2;
+	int		size;
+	t_stack	*tmp;
+	int		pos;
+	t_stack	*tmp2;
 
 	tmp2 = (*head)->a;
 	head2 = NULL;
@@ -32,9 +31,9 @@ void	insertion_sort(t_stacks **head)
 		{
 			if (tmp->num < tmp2->num)
 			{
-					while (pos--)
-						pb(head);
-			sa(head);
+				while (pos--)
+					pb(head);
+				sa(head);
 			}
 			tmp = tmp->next;
 		}
@@ -62,7 +61,7 @@ void	selection_sort(t_stacks **head)
 	{
 		head2 = (*head)->a;
 		min = (head2);
-		tmp	= (head2);
+		tmp = (head2);
 		pos = 0;
 		min_pos = 0;
 		while (tmp)

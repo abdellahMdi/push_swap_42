@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   sort_2.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 06:33:21 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/18 11:46:14 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:45:00 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    sort_2(t_stacks **head)
+void	sort_2(t_stacks **head)
 {
-    t_stack *tmp;
+	t_stack *tmp;
 
-    tmp = (*head)->a->next;
-    if ((*head)->a->num > tmp->num)
-        sa(head);
+	tmp = (*head)->a->next;
+	if ((*head)->a->num > tmp->num)
+		sa(head);
 }

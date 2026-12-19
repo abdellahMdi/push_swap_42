@@ -24,7 +24,7 @@ SRC = src/check_input.c \
       src/parsing.c \
       src/optimisation/ft_bench.c \
       src/optimisation/optimisation.c \
-      src/adaptive.c
+      src/adaptive.c 
 OBJ = $(SRC:.c=.o)
 
 all : $(NAME)

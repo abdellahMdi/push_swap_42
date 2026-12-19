@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/18 11:51:12 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:27:24 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ char *operation_fusion(char *str);
 char *push_reductions(char *str);
 int ft_calc_ops(char *str);
 char *optimisation_rules(char *str);
+char	get_reduction(char *s);
 
     // convert_args
 long    *convert_args(int ac, char **av);

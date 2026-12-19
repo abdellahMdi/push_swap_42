@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   push_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:25:23 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/13 07:55:27 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:44:37 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	push_stack(t_stack **from, t_stack **to, char *operations, char symbol)
+static int	push_stack(t_stack **from, t_stack **to, char *operations,
+		char symbol)
 {
 	t_stack	*lst;
 	char	*ops;

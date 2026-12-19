@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_disorder.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:17 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/18 16:15:45 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:44:20 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	get_disorder(int ac, long *av)
 	int		i;
 	int		j;
 	size_t	mistakes;
-	int	res;
+	int		res;
 
 	i = 0;
 	mistakes = 0;
@@ -32,13 +32,13 @@ int	get_disorder(int ac, long *av)
 		}
 		i++;
 	}
-	res = (mistakes / (ac * (ac - 1)  / 2));
+	res = (mistakes / (ac * (ac - 1) / 2));
 	return (res);
 }
 
 long	*convert_to_int(int ac, char **av)
 {
-	int	i;
+	int		i;
 	long	*avint;
 
 	avint = malloc(sizeof(long) * ac);

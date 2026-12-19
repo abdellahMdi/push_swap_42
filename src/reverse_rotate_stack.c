@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate_stack.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:26:34 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/09 18:39:14 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:44:50 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	rrb(t_stacks **stacks)
 
 int	rrr(t_stacks **stacks)
 {
-	char	*ops;
+	char *ops;
 
 	ops = NULL;
 	if ((stacks && *stacks && (*stacks)->operations) && rra(stacks)
