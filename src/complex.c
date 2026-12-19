@@ -3,14 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:07:10 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/18 12:09:11 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:18:56 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+
+void	quick_sort(t_stacks **head, t_chunks chunk);
 
 size_t	partition(t_stacks **head, size_t first_box, size_t last_box)
 {
