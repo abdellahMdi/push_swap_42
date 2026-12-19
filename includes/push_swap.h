@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 15:27:24 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:53:03 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include <stdlib.h>
 #include <unistd.h>
-#include <stdio.h>
+#include <limits.h>
 #include "../ft_printf/includes/ft_printf.h"
 
 /* this comment will be deleted later
@@ -74,6 +74,7 @@ char	get_reduction(char *s);
 
     // convert_args
 long    *convert_args(int ac, char **av);
+int	ft_atoi_safe(const char *s, long *out);
 
     //check inputs
 int	check_input(int ac, char **av);

@@ -1,0 +1,149 @@
+#!/bin/bash
+# Usage: bash tester.sh   (f dossier li fih Makefile)
+PS=./push_swap
+CK=./checker
+T=$(mktemp -d)
+trap 'rm -rf "$T"' EXIT
+pass=0
+fail=0
+ok() { pass=$((pass + 1)); }
+ko() { fail=$((fail + 1)); echo "  KO: $1"; }
+run() { timeout 20 "$@" >"$T/out" 2>"$T/err"; rc=$?; }
+title() { echo; echo "== $1"; }
+
+make >/dev/null && make bonus >/dev/null || { echo "Compilation KO"; exit 1; }
+
+expect_error() { # program args...
+	run "$@" </dev/null
+	if [ ! -s "$T/out" ] && printf 'Error\n' | cmp -s - "$T/err" && [ $rc -lt 124 ]; then ok
+	else ko "khass Error: ${*@Q} (rc=$rc)"; fi
+}
+expect_nothing() {
+	run "$@" </dev/null
+	if [ $rc -eq 0 ] && [ ! -s "$T/out" ] && [ ! -s "$T/err" ]; then ok
+	else ko "khass walo: ${*@Q} (rc=$rc)"; fi
+}
+sorts() { # flag numbers...
+	local flag=$1 res
+	shift
+	run $PS $flag "$@"
+	if [ $rc -ne 0 ]; then ko "crash/timeout rc=$rc: $flag $*"; return; fi
+	res=$($CK "$@" <"$T/out" 2>&1)
+	if [ "$res" = OK ]; then ok; else ko "$res: $flag ${*:1:10}"; fi
+}
+
+title "Errors (push_swap o checker)"
+for p in $PS $CK; do
+	for a in a one 1a 1-2 + - --1 ++1 "" " " 2147483648 -2147483649 \
+		99999999999999999999 18446744073709551617; do
+		expect_error $p "$a"
+		expect_error $p 5 "$a" 7
+	done
+	expect_error $p 1 1
+	expect_error $p 3 2 3
+	expect_error $p "1 2 1"
+	expect_error $p 0 -0
+	expect_error $p 1 +1
+	expect_error $p 01 1
+	expect_nothing $p
+done
+expect_error $PS --foo 1 2
+expect_error $PS --simple --medium 2 1
+expect_error $PS --bench --bench 2 1
+
+title "Deja sorted (khass 0 operations)"
+for f in "" --simple --medium --complex --adaptive; do
+	expect_nothing $PS $f 1
+	expect_nothing $PS $f 1 2
+	expect_nothing $PS $f 1 2 3 4 5
+	expect_nothing $PS $f $(seq 1 100)
+done
+
+perms() { # prefix items...
+	local p=$1 i
+	shift
+	if [ $# -eq 0 ]; then echo "$p"; return; fi
+	local a=("$@")
+	for i in "${!a[@]}"; do
+		perms "$p ${a[i]}" "${a[@]:0:i}" "${a[@]:i+1}"
+	done
+}
+title "Ga3 permutations mn 1 tal 5"
+for n in 1 2 3 4 5; do
+	while read -r line; do
+		for f in --simple --medium --complex --adaptive; do sorts $f $line; done
+	done < <(perms "" $(seq 1 $n))
+done
+
+title "Cases khassin"
+for f in --simple --medium --complex --adaptive; do
+	sorts $f 2147483647 -2147483648 0
+	sorts $f "5 2 9" 1 "7 3"
+	sorts $f +3 -1 2
+	sorts $f $(seq 100 -1 1)
+	sorts $f $(seq 1 49) 51 50 $(seq 52 100)
+	sorts $f $(seq 2 100) 1
+	sorts $f 100 $(seq 1 99)
+done
+
+title "Random (max operations)"
+for n in 6 10 100 500; do
+	for f in --simple --medium --complex --adaptive; do
+		max=0
+		for i in $(seq 10); do
+			sorts $f $(shuf -i 1-100000 -n $n)
+			c=$(wc -l <"$T/out")
+			[ $c -gt $max ] && max=$c
+		done
+		echo "  n=$n $f max=$max"
+		if [ $f = --adaptive ]; then
+			[ $n = 100 ] && { [ $max -lt 2000 ] && ok || ko "100: $max >= 2000"; }
+			[ $n = 500 ] && { [ $max -lt 12000 ] && ok || ko "500: $max >= 12000"; }
+		fi
+	done
+done
+
+title "--bench"
+$PS 4 1 3 5 2 >"$T/ref"
+run $PS --bench 4 1 3 5 2
+cmp -s "$T/ref" "$T/out" && ok || ko "--bench beddel stdout"
+[ -s "$T/err" ] && ok || ko "bench khass ykon f stderr"
+grep -Eq '[0-9]+\.[0-9]{2} ?%' "$T/err" && ok || ko "disorder bla 2 decimales"
+
+checker_says() { # expected operations numbers...
+	local want=$1 ops=$2 res
+	shift 2
+	res=$(printf "$ops" | timeout 10 $CK "$@" 2>&1)
+	if [ "$res" = "$want" ]; then ok; else ko "checker: '$ops' 3la $* -> $res (khass $want)"; fi
+}
+title "Checker"
+checker_says OK 'rra\npb\nsa\nrra\npa\n' 3 2 1 0
+checker_says KO 'sa\nrra\npb\n' 3 2 1 0
+checker_says OK '' 1 2 3
+checker_says KO '' 2 1
+checker_says KO 'pb\n' 1 2 3
+checker_says OK 'sa\n' 2 1
+checker_says OK 'ra\n' 2 1
+checker_says OK 'rra\n' 2 1
+checker_says OK 'pa\nsb\nrb\nrrb\n' 1 2
+checker_says OK 'ss\nss\nrr\nrrr\n' 1 2
+checker_says OK 'pb\npb\nrr\nrrr\nss\nss\npa\npa\n' 1 2 3 4
+checker_says KO "$(printf 'ra\\n%.0s' $(seq 1))" 1 2 3
+for bad in 'xx\n' '\n' 'sa' 'sa \n' ' sa\n' 'SA\n' 'saa\n' 'rrrr\n' 'r\n' 'sa\nfoo\n' 'sa\n\n' 'pa\r\n'; do
+	checker_says Error "$bad" 2 1
+done
+
+if command -v valgrind >/dev/null; then
+	title "Leaks (valgrind)"
+	V="valgrind -q --leak-check=full --show-leak-kinds=all --error-exitcode=42"
+	for a in "3 2 1 5 4" "1 1" "a" "1 2147483648" " "; do
+		$V $PS "$a" >/dev/null 2>&1; [ $? -ne 42 ] && ok || ko "leak push_swap '$a'"
+		echo sa | $V $CK "$a" >/dev/null 2>&1; [ $? -ne 42 ] && ok || ko "leak checker '$a'"
+	done
+	printf 'xx\nsa\n' | $V $CK 2 1 >/dev/null 2>&1; [ $? -ne 42 ] && ok || ko "leak checker ghalta"
+else
+	echo; echo "valgrind makaynch: leaks ma tjrrbouch"
+fi
+
+echo
+echo "PASS=$pass  FAIL=$fail"

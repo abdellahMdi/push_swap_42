@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 06:38:56 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 14:45:03 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:27:49 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,14 @@ void	sort_3(t_stacks **head)
 		else
 			ra(head);
 	}
-	else
+	else if (node2->num > node3->num)
 	{
-		if (node2->num > node3->num)
+		if (node3->num > node1->num)
 		{
 			rra(head);
 			sa(head);
 		}
+		else
+			rra(head);
 	}
 }

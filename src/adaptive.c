@@ -6,11 +6,35 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 14:43:34 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 14:43:35 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:52:13 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	ft_atoi_safe(const char *s, long *out)
+{
+	long	res;
+	int		sign;
+
+	res = 0;
+	sign = 1;
+	if (*s == '+' || *s == '-')
+		if (*s++ == '-')
+			sign = -1;
+	if (!*s)
+		return (0);
+	while (*s >= '0' && *s <= '9')
+	{
+		res = res * 10 + (*s++ - '0');
+		if (sign * res > INT_MAX || sign * res < INT_MIN)
+			return (0);
+	}
+	if (*s)
+		return (0);
+	*out = (int)(sign * res);
+	return (1);
+}
 
 long	*convert_args(int ac, char **av)
 {

@@ -50,4 +50,7 @@ fclean : clean
 
 re : fclean all
 
-.PHONY : all re clean fclean
+bonus :
+	touch gss
+
+.PHONY : all	re clean fclean

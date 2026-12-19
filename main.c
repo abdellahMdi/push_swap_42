@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:49 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 14:45:11 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:53:31 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	print_list_a(t_stacks *tmp)
 	a = tmp->a;
 	while (a)
 	{
-		printf("%ld\n", a->num);
+		ft_printf("%ld\n", a->num);
 		a = a->next;
 	}
 }

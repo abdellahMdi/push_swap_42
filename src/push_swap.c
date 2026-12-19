@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 15:31:34 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:20:43 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@ void	free_split(char **avclean)
 {
 	int	i;
 
-	i = 0;
-	while (avclean[i])
-		free(avclean[i++]);
+	i = -1;
+	while (avclean[++i])
+		free(avclean[i]);
 	free(avclean);
 }
 
@@ -103,9 +103,9 @@ void	push_swap(int ac, char **av)
 	while (avclean && avclean[i])
 		i++;
 	head = allocate_and_fill_list(avint, i);
-	if (head && head->operations && avclean)
+	if (head && head->operations && avclean && i > 1)
 	{
-		strat = choose_sorting(av, avint, &head, i);
+		strat = choose_sorting(avclean, avint, &head, i);
 		optimisation_rules(head->operations);
 		if (ft_strncmp(av[1], "--bench", 8))
 			print_operations(head->operations);
@@ -117,4 +117,5 @@ void	push_swap(int ac, char **av)
 	free(head->operations);
 	free(head);
 	free(avint);
+	free_split(avclean);
 }
