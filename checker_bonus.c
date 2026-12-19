@@ -79,6 +79,11 @@ char	*choose_sorting(char **av, long *avint, t_stacks **head, int i)
 	return (adaptive_mode(avint, head, i));
 }
 
+void	allocate_and_fill_op(t_op **operations_head)
+{
+
+}
+
 void	push_swap(int ac, char **av)
 {
 	long		*avint;
@@ -86,6 +91,7 @@ void	push_swap(int ac, char **av)
 	char		*strat;
 	char		**avclean;
 	int			i;
+	t_op		*operations_head;
 
 	i = 0;
 	avint = convert_args(ac, av);
@@ -93,15 +99,9 @@ void	push_swap(int ac, char **av)
 	while (avclean && avclean[i])
 		i++;
 	head = allocate_and_fill_list(avint, i);
-	if (head && head->operations && avclean)
-	{
+	allocate_and_fill_op(&operations_head);
+	if (head && head->operations && avclean && i > 1)
 		strat = choose_sorting(av, avint, &head, i);
-		optimisation_rules(head->operations);
-		if (ft_strncmp(av[1], "--bench", 8))
-			print_operations(head->operations);
-		else
-			ft_bench(&head, get_disorder(i, avint), strat);
-	}
 	ft_lstclear(&head->a);
 	ft_lstclear(&head->b);
 	free(head->operations);
