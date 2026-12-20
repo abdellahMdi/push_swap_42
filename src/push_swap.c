@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 17:20:43 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/20 21:20:36 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,13 @@ void	check_invalid_args(int ac, char **av)
 	}
 }
 
-char	*choose_sorting(char **av, long *avint, t_stacks **head, int i)
+char	*choose_sorting(char **av, long *avint, t_stacks **head, char **avclean)
 {
+	int	i;
+
+	i = 0;
+	while (avclean[i])
+		i++;
 	if (i > 3)
 	{
 		if (!ft_strncmp(av[1], "--simple", 9) || !ft_strncmp(av[2], "--simple",
@@ -105,7 +110,7 @@ void	push_swap(int ac, char **av)
 	head = allocate_and_fill_list(avint, i);
 	if (head && head->operations && avclean && i > 1)
 	{
-		strat = choose_sorting(avclean, avint, &head, i);
+		strat = choose_sorting(av, avint, &head, avclean);
 		optimisation_rules(head->operations);
 		if (ft_strncmp(av[1], "--bench", 8))
 			print_operations(head->operations);

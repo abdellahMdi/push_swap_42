@@ -72,5 +72,4 @@ $(LIB_BONUS) : $(BONUS_OBJS)
 $(NAME_CHECKER) : $(LIB_BONUS) $(LIB) ft_printf
 	$(COMPILE_FLAGS) $(LIB_BONUS) $(LIB) $(INC) -o $(NAME_CHECKER)
 
-
 .PHONY : all bonus re clean fclean
