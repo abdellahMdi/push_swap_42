@@ -12,7 +12,7 @@
 
 #include "ft_printf.h"
 
-int	print_hex_lower(unsigned int n)
+int	print_hex_lower(unsigned int n, int fd)
 {
 	int	count;
 	int	tmp;
@@ -21,11 +21,11 @@ int	print_hex_lower(unsigned int n)
 	count = 0;
 	if (n > 15)
 	{
-		count = print_hex_lower(n / 16);
+		count = print_hex_lower(n / 16, fd);
 		if (count < 0)
 			return (-1);
 	}
-	tmp = write(1, &"0123456789abcdef"[n % 16], 1);
+	tmp = write(fd, &"0123456789abcdef"[n % 16], 1);
 	if (tmp < 0)
 		return (-1);
 	count += tmp;

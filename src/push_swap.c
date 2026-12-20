@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/20 21:20:36 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/20 23:21:37 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,10 +111,8 @@ void	push_swap(int ac, char **av)
 	if (head && head->operations && avclean && i > 1)
 	{
 		strat = choose_sorting(av, avint, &head, avclean);
-		optimisation_rules(head->operations);
-		if (ft_strncmp(av[1], "--bench", 8))
-			print_operations(head->operations);
-		else
+		print_operations(head->operations);
+		if (!ft_strncmp(av[1], "--bench", 8))
 			ft_bench(&head, get_disorder(i, avint), strat);
 	}
 	ft_lstclear(&head->a);

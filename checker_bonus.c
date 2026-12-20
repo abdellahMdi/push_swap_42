@@ -125,6 +125,7 @@ void	checker_push_swap(int ac, char **av)
 	t_operations *ops;
 	char		**avclean;
 	int			i;
+	t_op		*operations_head;
 
 	i = 0;
 	avint = convert_args(ac, av);

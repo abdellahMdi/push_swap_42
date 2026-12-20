@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:07:10 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 14:43:44 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/20 22:42:19 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,5 +111,5 @@ char	*complexe(t_stacks **head)
 {
 	set_index(head);
 	quick_sort_a(head, (t_chunks){0, ft_lstsize((*head)->a) - 1});
-	return ("complex");
+	return ("Complex");
 }
