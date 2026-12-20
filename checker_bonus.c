@@ -1,5 +1,5 @@
 #include "push_swap.h"
-
+#include "get_next_line/get_next_line.h"
 #include "push_swap.h"
 
 void	free_split(char **avclean)
@@ -30,12 +30,6 @@ static t_stacks	*allocate_and_fill_list(long *avint, int n)
 	head = ft_calloc(1, sizeof(t_stacks));
 	if (!head)
 		error_exit(NULL, avint);
-	size = (2 * n) + ((n * n) / 2);
-	head->operations = malloc(size + 1);
-	if (!head->operations)
-		return (head);
-	ft_memset(head->operations, '$', size);
-	head->operations[size] = '\0';
 	i = -1;
 	while (++i < n)
 		ft_lstadd_back(&(head)->a, ft_lstnew(&avint[i]));
@@ -62,28 +56,65 @@ void	check_invalid_args(int ac, char **av)
 	}
 }
 
-char	*choose_sorting(char **av, long *avint, t_stacks **head, int i)
+void choose_operation(char c1, char c2, char c3, t_stacks *head)
 {
-	if (i > 3)
-	{
-		if (!ft_strncmp(av[1], "--simple", 9) || !ft_strncmp(av[2], "--simple",
-				9))
-			return (simple(head));
-		else if (!ft_strncmp(av[1], "--medium", 9) || !ft_strncmp(av[2],
-				"--medium", 9))
-			return (medium(head));
-		else if (!ft_strncmp(av[1], "--complex", 10) || !ft_strncmp(av[2],
-				"--complex", 10))
-			return (complexe(head));
-	}
-	return (adaptive_mode(avint, head, i));
+	if (c1 == 's' && c2 == 'a' && c3 == '0')
+		sa(&head);
+	else if (c1 == 's' && c2 == 'b' && c3 == '0')
+		sb(&head);
+	else if (c1 == 's' && c2 == 's' && c3 == '0')
+		ss(&head);
+	else if (c1 == 'r' && c2 == 'a' && c3 == '0')
+		ra(&head);
+	else if (c1 == 'r' && c2 == 'b' && c3 == '0')
+		rb(&head);
+	else if (c1 == 'r' && c2 == 'r' && c3 == '0')
+		rr(&head);
+	else if (c1 == 'p' && c2 == 'a' && c3 == '0')
+		pa(&head);
+	else if (c1 == 'p' && c2 == 'b' && c3 == '0')
+		pb(&head);
+	else if (c1 == 'r' && c2 == 'r' && c3 == 'a')
+		rra(&head);
+	else if (c1 == 'r' && c2 == 'r' && c3 == 'b')
+		rrb(&head);
+	else if (c1 == 'r' && c2 == 'r' && c3 == 'r')
+		rrr(&head);
 }
 
-void	push_swap(int ac, char **av)
+void sorte_using_ops(t_stacks *head, t_operations *operations)
+{
+	while (operations)
+	{
+		choose_operation(operations->c1, operations->c2, operations->c3, head);
+		operations = operations->next;
+	}
+}
+
+char *verify_if_sorted(t_stacks *head)
+{
+	long prev;
+	t_stack *tmp;
+
+	if(head->b)
+		return ("KO");
+	tmp = head->a;
+	if (tmp)
+		prev = head->a->num;
+	while (head->a)
+	{
+		if (prev > tmp->num)
+			return ("KO");
+		prev = tmp->num;
+		tmp = tmp->next;
+	}
+}
+
+void	checker_push_swap(int ac, char **av)
 {
 	long		*avint;
 	t_stacks	*head;
-	char		*strat;
+	t_operations *ops;
 	char		**avclean;
 	int			i;
 
@@ -93,15 +124,13 @@ void	push_swap(int ac, char **av)
 	while (avclean && avclean[i])
 		i++;
 	head = allocate_and_fill_list(avint, i);
-	if (head && head->operations && avclean)
+	ops = read_op();
+	if (head && avclean)
 	{
-		strat = choose_sorting(av, avint, &head, i);
-		optimisation_rules(head->operations);
-		if (ft_strncmp(av[1], "--bench", 8))
-			print_operations(head->operations);
-		else
-			ft_bench(&head, get_disorder(i, avint), strat);
+		sorte_using_ops(head, ops);
+		ft_printf("%s", verify_if_sorted(head));
 	}
+	
 	ft_lstclear(&head->a);
 	ft_lstclear(&head->b);
 	free(head->operations);

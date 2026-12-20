@@ -6,23 +6,12 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 20:47:11 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/20 01:06:22 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/20 02:50:36 by abdemahm         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line/get_next_line.h"
-
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
-{
-	size_t	i;
-
-	i = 0;
-	while (i < n && s1[i] && s1[i] == s2[i])
-		i++;
-	if (i == n)
-		return (0);
-	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
-}
+#include "push_swap.h"
 
 void free_and_error(t_operations *ops, char *str)
 {
