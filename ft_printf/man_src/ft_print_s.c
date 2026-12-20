@@ -13,16 +13,16 @@
 
 #include "ft_printf.h"
 
-int	print_s(const char *s)
+int	print_s(const char *s, int fd)
 {
 	int	count;
 
 	count = 0;
 	if (!s)
 	{
-		put_len(&count, "(null)", 6);
+		put_len(&count, "(null)", 6, fd);
 		return (count);
 	}
-	put_len(&count, s, ft_strlen(s));
+	put_len(&count, s, ft_strlen(s), fd);
 	return (count);
 }

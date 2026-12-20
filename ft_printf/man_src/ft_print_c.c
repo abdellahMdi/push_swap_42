@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   ft_print_c.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:13:17 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/11/18 17:38:38 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/20 22:05:53 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	print_c(char c)
+int	print_c(char c, int fd)
 {
 	int	count;
 
 	count = 0;
-	put_len(&count, &c, 1);
+	put_len(&count, &c, 1, fd);
 	return (count);
 }
