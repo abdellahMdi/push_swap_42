@@ -6,9 +6,9 @@ void	free_split(char **avclean)
 {
 	int	i;
 
-	i = 0;
-	while (avclean[i])
-		free(avclean[i++]);
+	i = -1;
+	while (avclean[++i])
+		free(avclean[i]);
 	free(avclean);
 }
 
@@ -30,6 +30,12 @@ static t_stacks	*allocate_and_fill_list(long *avint, int n)
 	head = ft_calloc(1, sizeof(t_stacks));
 	if (!head)
 		error_exit(NULL, avint);
+	size = (2 * n) + ((n * n) / 2);
+	head->operations = malloc(size + 1);
+	if (!head->operations)
+		return (head);
+	ft_memset(head->operations, '$', size);
+	head->operations[size] = '\0';
 	i = -1;
 	while (++i < n)
 		ft_lstadd_back(&(head)->a, ft_lstnew(&avint[i]));
@@ -55,6 +61,7 @@ void	check_invalid_args(int ac, char **av)
 		i++;
 	}
 }
+
 
 void choose_operation(char c1, char c2, char c3, t_stacks *head)
 {
@@ -108,6 +115,7 @@ char *verify_if_sorted(t_stacks *head)
 		prev = tmp->num;
 		tmp = tmp->next;
 	}
+	return ("OK");
 }
 
 void	checker_push_swap(int ac, char **av)
@@ -125,7 +133,7 @@ void	checker_push_swap(int ac, char **av)
 		i++;
 	head = allocate_and_fill_list(avint, i);
 	ops = read_op();
-	if (head && avclean)
+	if (avint && head && avclean && ops)
 	{
 		sorte_using_ops(head, ops);
 		ft_printf("%s", verify_if_sorted(head));
@@ -134,6 +142,7 @@ void	checker_push_swap(int ac, char **av)
 	ft_lstclear(&head->a);
 	ft_lstclear(&head->b);
 	free(head->operations);
+	free_split(avclean);
 	free(head);
 	free(avint);
 }
