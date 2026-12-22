@@ -35,10 +35,10 @@ $(LIB) : $(OBJ)
 	ar rcs $(LIB)  $(OBJ)
 
 $(NAME) : $(LIB) main.c ft_printf
-	cc -g -Wall -Wextra   main.c $(LIB) $(INC) -o $(NAME)
+	cc -g -Wall -Wextra -Werror  main.c $(LIB) $(INC) -o $(NAME)
 
 %.o:%.c ./includes/push_swap.h
-	cc -g -Wall -Wextra  $(INC) -c $< -o $@
+	cc -g -Wall -Wextra -Werror $(INC) -c $< -o $@
 
 clean :
 	$(MAKE) -C ft_printf clean
@@ -53,4 +53,4 @@ re : fclean all
 bonus :
 	touch gss
 
-.PHONY : all	re clean fclean
+.PHONY : all re clean fclean
