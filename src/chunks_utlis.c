@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 13:37:47 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 14:44:14 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 09:24:25 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,8 +70,8 @@ t_chunks	**chunks_create(size_t n, size_t number_of_chunks)
 
 void	set_index(t_stacks **head)
 {
-	t_stack *a;
-	t_stack *tmp;
+	t_stack		*a;
+	t_stack		*tmp;
 
 	a = (*head)->a;
 	while (a)

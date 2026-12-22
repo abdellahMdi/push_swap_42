@@ -33,8 +33,7 @@ SRC = src/check_input.c \
       src/chunks_sort.c \
       src/chunks_utlis.c \
       src/parsing.c \
-      src/optimisation/ft_bench.c \
-      src/optimisation/optimisation.c \
+      src/ft_bench.c \
       src/adaptive.c
 
 OBJ = $(SRC:.c=.o)
@@ -48,10 +47,10 @@ $(LIB) : $(OBJ)
 	cp $(LIBFTPRINTF) $(LIB)
 	ar rcs $(LIB)  $(OBJ)
 
-$(NAME) : $(LIB) main.c ft_printf
+$(NAME) : $(LIB) main.c
 	$(COMPILE_FLAGS) main.c $(LIB) $(INC) -o $(NAME)
 
-%.o:%.c ./includes/push_swap.h ./get_next_line/get_next_line.h ./ft_printf/
+%.o:%.c ./includes/push_swap.h ./get_next_line/get_next_line.h
 	$(COMPILE_FLAGS) $(INC) -c $< -o $@
 
 clean :
@@ -69,7 +68,7 @@ bonus : $(NAME_CHECKER)
 $(LIB_BONUS) : $(BONUS_OBJS)
 	ar rcs $(LIB_BONUS) $(BONUS_OBJS)
 
-$(NAME_CHECKER) : $(LIB_BONUS) $(LIB) ft_printf
+$(NAME_CHECKER) : $(LIB_BONUS) $(LIB)
 	$(COMPILE_FLAGS) $(LIB_BONUS) $(LIB) $(INC) -o $(NAME_CHECKER)
 
 .PHONY : all bonus re clean fclean

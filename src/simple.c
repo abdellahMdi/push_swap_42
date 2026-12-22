@@ -6,83 +6,85 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:00:01 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/19 14:44:57 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 09:11:00 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	insertion_sort(t_stacks **head)
+char	*verify_if_sorted(t_stacks *head)
 {
-	t_stack	*head2;
-	int		size;
 	t_stack	*tmp;
-	int		pos;
-	t_stack	*tmp2;
+	t_stack	*next;
 
-	tmp2 = (*head)->a;
-	head2 = NULL;
-	size = ft_lstsize((*head)->a);
-	pos = 0;
-	while (tmp2)
+	if (head->b)
+		return ("KO");
+	tmp = head->a;
+	while (tmp && tmp->next)
 	{
-		tmp = tmp2->next;
-		while (tmp)
+		next = tmp->next;
+		if (next->num < tmp->num)
+			return ("KO");
+		tmp = next;
+	}
+	return ("OK");
+}
+
+int	is_sorted(t_stacks *head)
+{
+	t_stack	*tmp;
+	t_stack	*next;
+
+	tmp = head->a;
+	while (tmp && tmp->next)
+	{
+		next = tmp->next;
+		if (next->num < tmp->num)
+			return (0);
+		tmp = next;
+	}
+	return (1);
+}
+
+static int	get_min_pos(t_stack *tmp)
+{
+	t_stack	*min;
+	int		pos;
+	int		min_pos;
+
+	min = tmp;
+	pos = 0;
+	min_pos = 0;
+	while (tmp)
+	{
+		if (tmp->num < min->num)
 		{
-			if (tmp->num < tmp2->num)
-			{
-				while (pos--)
-					pb(head);
-				sa(head);
-			}
-			tmp = tmp->next;
+			min = tmp;
+			min_pos = pos;
 		}
 		pos++;
-		tmp2 = tmp2->next;
+		tmp = tmp->next;
 	}
-	size = ft_lstsize((*head)->b);
-	while (size--)
-		pa(head);
+	return (min_pos);
 }
 
 void	selection_sort(t_stacks **head)
 {
-	t_stack	*min;
-	t_stack	*head2;
-	t_stack	*tmp;
-	int		pos;
-	int		min_pos;
-	int		t;
-	int		size;
+	int	min_pos;
+	int	size;
 
-	head2 = NULL;
 	size = ft_lstsize((*head)->a);
 	while (size > 1)
 	{
-		head2 = (*head)->a;
-		min = (head2);
-		tmp = (head2);
-		pos = 0;
-		min_pos = 0;
-		while (tmp)
-		{
-			if (tmp->num < min->num)
-			{
-				min = tmp;
-				min_pos = pos;
-			}
-			pos++;
-			tmp = tmp->next;
-		}
-		if (min_pos <= pos / 2)
+		min_pos = get_min_pos((*head)->a);
+		if (min_pos <= size / 2)
 		{
 			while (min_pos--)
 				ra(head);
 		}
 		else
 		{
-			t = pos - min_pos;
-			while (t--)
+			while (min_pos++ < size)
 				rra(head);
 		}
 		pb(head);

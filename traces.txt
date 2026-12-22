@@ -1,108 +1,42 @@
-#1 [BUILD] no relink on 2nd make
-   cmd     : make; make
-   expected: same binary
-   got     : binary rebuilt
-
-#2 [BUILD] norminette
+#1 [BUILD] norminette
    cmd     : norminette
    expected: all OK
-   got     : main_checker.c: Error!
-Error: INVALID_HEADER       (line:   1, col:   1):	Missing or invalid 42 header
-Error: SPACE_BEFORE_FUNC    (line:   5, col:   4):	Found space when expecting tab before function name
-check_ops.c: Error!
-Error: SPACE_BEFORE_FUNC    (line:  16, col:   5):	Found space when expecting tab before function name
-Error: TOO_FEW_TAB          (line:  18, col:   1):	Missing tabs for indent level
+   got     : push_swap.c: Error!
+Error: TOO_MANY_FUNCS       (line:  95, col:   1):	Too many functions in file
+Error: TOO_MANY_TAB         (line: 109, col:   1):	Extra tabs for indent level
 
-#3 [SORT] 5 numbers max ops [default]
-   cmd     : all perms of 1 2 3 4 5
-   expected: <= 15 (good <= 12)
-   got     : 20 ops
-
-#4 [SORT] 5 numbers max ops [--adaptive]
-   cmd     : all perms of 1 2 3 4 5
-   expected: <= 15 (good <= 12)
-   got     : 20 ops
-
-#5 [IDENTITY] already sorted -> nothing [default]
-   cmd     : ./push_swap  0 1 2 3
-   expected: empty stdout
-   got     : pb pb pb pa pa pa 
-
-#6 [IDENTITY] already sorted -> nothing [--simple]
-   cmd     : ./push_swap --simple 0 1 2 3
-   expected: empty stdout
-   got     : pb pb pb pa pa pa 
-
-#7 [IDENTITY] already sorted -> nothing [--medium]
-   cmd     : ./push_swap --medium 0 1 2 3
-   expected: empty stdout
-   got     : pb pb pb pb pa pa pa pa 
-
-#8 [IDENTITY] already sorted -> nothing [--complex]
-   cmd     : ./push_swap --complex 0 1 2 3
-   expected: empty stdout
-   got     : pb pb ra ra pa pa 
-
-#9 [IDENTITY] already sorted -> nothing [--adaptive]
-   cmd     : ./push_swap --adaptive 0 1 2 3
-   expected: empty stdout
-   got     : pb pb pb pa pa pa 
-
-#10 [EDGE] flag after numbers
+#2 [EDGE] flag after numbers
    cmd     : ./push_swap 5 4 3 2 1 --simple | ./checker_linux 5 4 3 2 1 
    expected: OK
    got     : checker=KO rc=1
 
-#11 [EDGE] flag in the middle
+#3 [EDGE] flag in the middle
    cmd     : ./push_swap 5 4 --medium 3 2 1 | ./checker_linux 5 4 3 2 1 
    expected: OK
    got     : checker=KO rc=1
 
-#12 [BENCH] disorder shown (x.xx%)
-   cmd     : ./push_swap --bench 5 4 3 2 1
-   expected: disorder: NN.NN%
-   got     : [bench] disorder:  60.0%
-[bench] strategy: Adaptive / nlog(n)
-[bench] total_ops: 12	
-[bench] sa: 1	sb: 1	ss: 0	pa: 3	pb: 3	
-[bench] ra: 2	rb: 2	rr: 0	
-
-#13 [BENCH] strategy name + complexity
+#4 [BENCH] strategy name + complexity
    cmd     : ./push_swap --bench 5 4 3 2 1
    expected: strategy: Name / O(...)
    got     : [bench] strategy: Adaptive / nlog(n)
 
-#14 [BENCH] all 11 op counters
+#5 [BENCH] all 11 op counters
    cmd     : ./push_swap --bench 5 4 3 2 1
    expected: sa..rrr
    got     : missing: sb ss pa pb rb rr rra rrb rrr 
 
-#15 [BENCH] sorted -> disorder 0.00%
+#6 [BENCH] sorted -> disorder 0.00%
    cmd     : ./push_swap --bench 1 2 3 4 5
    expected: 0.00%
-   got     : [bench] disorder:  0.0%
+   got     : 
 
-#16 [BENCH] reverse -> disorder 100.00%
+#7 [BENCH] reverse -> disorder 100.00%
    cmd     : ./push_swap --bench 5 4 3 2 1
    expected: 100.00%
-   got     : [bench] disorder:  60.0%
+   got     : [bench] disorder:  60.00%
 
-#17 [BENCH] --simple ... --bench (strategy shown)
+#8 [BENCH] --simple ... --bench (strategy shown)
    cmd     : ./push_swap --simple 5 4 3 2 1 --bench
    expected: sorted + 'Simple' in bench
    got     : checker=KO | 
-
-#18 [BONUS-MEM] checker leaks: error paths
-   cmd     : printf 'xx\n' | valgrind --leak-check=full ./checker 3 2 1
-   expected: no leaks, no invalid access, no open fds
-   got     : ==488929== 6 bytes in 3 blocks are still reachable in loss record 1 of 4
-==488929==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==488929==    by 0x4047A0: ft_split (ft_split.c:92)
-==488929==    by 0x403D18: string_handler (parsing.c:48)
-==488929==    by 0x401750: checker_push_swap (checker_bonus.c:153)
-==488929==    by 0x40118A: main (main_checker.c:7)
-==488929== 
-==488929== 24 bytes in 1 blocks are still reachable in loss record 2 of 4
-==488929==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==488929==    by 0x4026EC: ft_calloc (ft_calloc.c:23)
 

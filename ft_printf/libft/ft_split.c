@@ -14,15 +14,15 @@
 
 static int	is_sep(char c, char *sep)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (!sep)
-		return(0);
+		return (0);
 	while (sep[i])
 	{
 		if (c == sep[i])
-		return (1);
+			return (1);
 		i++;
 	}
 	return (0);

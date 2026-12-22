@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 01:48:55 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/20 00:07:51 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/22 09:45:45 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,12 +63,21 @@ char	*free_vars(char **stash, char **buffer)
 	return (NULL);
 }
 
+char	*exit_r(char *stash)
+{
+	free(stash);
+	stash = NULL;
+	return (NULL);
+}
+
 char	*get_next_line(int fd)
 {
 	static char	*stash;
 	char		*buffer;
 	long		byread;
 
+	if (fd == -2)
+		return (exit_r(stash));
 	byread = 1;
 	buffer = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
