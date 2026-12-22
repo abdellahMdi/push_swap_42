@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/22 10:20:01 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:13:28 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,17 +90,15 @@ void	push_swap(int ac, char **av)
 	while (avclean && avclean[i])
 		i++;
 	head = allocate_and_fill_list(avint, i);
-	if (head && head->operations && avclean && i > 1 && !is_sorted(head))
+	if (head && head->operations && avclean && i > 1)
 	{
-		strat = choose_sorting(av, avint, &head, avclean);
+		if (!is_sorted(head))
+			strat = choose_sorting(av, avint, &head, avclean);
+		else
+			strat = "Sorted";
 		print_operations(head->operations);
 		if (!ft_strncmp(av[1], "--bench", 8))
-			run_sort(head, av, avint, avclean);
+			ft_bench(&head, get_disorder(i, avint), strat);
 	}
-	ft_lstclear(&head->a);
-	ft_lstclear(&head->b);
-	free(head->operations);
-	free(head);
-	free(avint);
-	free_split(avclean);
+	free_all_man(head, avint, avclean);
 }

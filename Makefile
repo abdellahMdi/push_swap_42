@@ -34,7 +34,7 @@ SRC = src/check_input.c \
       src/chunks_utlis.c \
       src/parsing.c \
       src/ft_bench.c \
-      src/adaptive.c
+      src/adaptive.c \
 
 OBJ = $(SRC:.c=.o)
 

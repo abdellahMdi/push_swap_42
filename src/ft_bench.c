@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:37:33 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/22 09:21:50 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:04:40 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ char	*ft_complexity(int disorder, char *strat)
 		return ("n√n");
 	else if (!ft_strncmp(strat, "Complex", 8))
 		return ("nlog(n)");
+	else if (!ft_strncmp(strat, "Sorted", 7))
+		return ("1");
 	else
 		return (NULL);
 }
@@ -105,10 +107,10 @@ void	ft_bench(t_stacks **stacks, int disorder, char *strat)
 	if (stacks == NULL || (*stacks) == NULL || disorder > 10000
 		|| strat == NULL)
 		return ;
-	ft_dprintf(2, "[bench] disorder:  %d.%d%d%%\n", disorder / 100,
+	ft_dprintf(2, "[bench] disorder:  %d.%d%d%%\n", (disorder / 100),
 		disorder % 100 / 10, disorder % 10);
-	ft_dprintf(2, "[bench] strategy: %s / %s\n", strat, ft_complexity(disorder,
-			strat));
+	ft_dprintf(2, "[bench] strategy: %s / O(%s)\n", strat,
+		ft_complexity(disorder, strat));
 	ft_dprintf(2, "[bench] total_ops: %i\t\n",
 		ft_calc_ops((*stacks)->operations));
 	ft_dprintf(2, "[bench] sa: %i\tsb: %i\tss: %i\tpa: %i\tpb: %i\t\n",

@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/22 09:47:51 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:12:34 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,8 @@ int						ss(t_stacks **stacks);
 
 // checker functions
 
+void					free_all_man(t_stacks *head, long *avint,
+							char **avclean);
 void					checker_push_swap(int ac, char **av);
 char					*verify_if_sorted(t_stacks *head);
 void					sorte_using_ops(t_stacks *head,

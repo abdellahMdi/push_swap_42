@@ -1,41 +1,19 @@
-#1 [BUILD] norminette
-   cmd     : norminette
-   expected: all OK
-   got     : push_swap.c: Error!
-Error: TOO_MANY_FUNCS       (line:  95, col:   1):	Too many functions in file
-Error: TOO_MANY_TAB         (line: 109, col:   1):	Extra tabs for indent level
-
-#2 [EDGE] flag after numbers
+#1 [EDGE] flag after numbers
    cmd     : ./push_swap 5 4 3 2 1 --simple | ./checker_linux 5 4 3 2 1 
    expected: OK
    got     : checker=KO rc=1
 
-#3 [EDGE] flag in the middle
+#2 [EDGE] flag in the middle
    cmd     : ./push_swap 5 4 --medium 3 2 1 | ./checker_linux 5 4 3 2 1 
    expected: OK
    got     : checker=KO rc=1
 
-#4 [BENCH] strategy name + complexity
-   cmd     : ./push_swap --bench 5 4 3 2 1
-   expected: strategy: Name / O(...)
-   got     : [bench] strategy: Adaptive / nlog(n)
-
-#5 [BENCH] all 11 op counters
+#3 [BENCH] all 11 op counters
    cmd     : ./push_swap --bench 5 4 3 2 1
    expected: sa..rrr
    got     : missing: sb ss pa pb rb rr rra rrb rrr 
 
-#6 [BENCH] sorted -> disorder 0.00%
-   cmd     : ./push_swap --bench 1 2 3 4 5
-   expected: 0.00%
-   got     : 
-
-#7 [BENCH] reverse -> disorder 100.00%
-   cmd     : ./push_swap --bench 5 4 3 2 1
-   expected: 100.00%
-   got     : [bench] disorder:  60.00%
-
-#8 [BENCH] --simple ... --bench (strategy shown)
+#4 [BENCH] --simple ... --bench (strategy shown)
    cmd     : ./push_swap --simple 5 4 3 2 1 --bench
    expected: sorted + 'Simple' in bench
    got     : checker=KO | 

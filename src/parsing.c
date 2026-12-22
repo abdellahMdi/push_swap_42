@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 14:44:33 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/22 09:14:51 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:12:23 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,16 @@ char	**string_handler(int ac, char **av)
 	tmp = ft_split(str, " \n\t\a\b\v\f\r");
 	free(str);
 	return (tmp);
+}
+
+void	free_all_man(t_stacks *head, long *avint, char **avclean)
+{
+	free_split(avclean);
+	free(avint);
+	if (!head)
+		return ;
+	ft_lstclear(&head->a);
+	ft_lstclear(&head->b);
+	free(head->operations);
+	free(head);
 }

@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 08:09:17 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/19 17:51:44 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:41:26 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	get_disorder(int ac, long *av)
 	while (i < ac)
 	{
 		j = i + 1;
-		while (j < ac - 1)
+		while (j < ac)
 		{
 			if (av[i] > av[j])
 				mistakes += 10000;
