@@ -2,7 +2,7 @@ NAME = libftprintf.a
 
 BONUS_MARK = .bonus
 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g
 
 CC = cc
 

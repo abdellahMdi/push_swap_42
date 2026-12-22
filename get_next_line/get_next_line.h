@@ -6,7 +6,7 @@
 /*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 02:09:57 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/20 00:43:37 by abdemahm         ###   ########.fr       */
+/*   Updated: 2026/12/22 04:10:05 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,6 @@
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1
 # endif
-
-typedef struct s_operations
-{
-    struct s_operations    *prev;
-    struct s_operations    *next;
-    char    c1;
-    char    c2;
-    char    c3;
-} t_operations;
-
-t_operations *read_op(void);
 
 char	*get_next_line(int fd);
 char	*ft_read_write(char *stash, char *buffer);

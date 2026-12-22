@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 14:46:10 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/20 22:20:13 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 05:27:34 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,6 @@ int		print_d_i(int n, int fd);
 int		print_p(void *n, int fd);
 int		print_u(unsigned int n, int fd);
 int		print_s(const char *s, int fd);
+int		ft_vdprintf(int fd, const char *s, va_list *ap);
 
 #endif

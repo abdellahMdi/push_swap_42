@@ -61,6 +61,27 @@ static void	print_one(int *count, va_list *ap, const char **s, int fd)
 	*count += er;
 }
 
+int	ft_vdprintf(int fd, const char *s, va_list *ap)
+{
+	int	count;
+
+	count = 0;
+	while (*s)
+	{
+		if (*s == '%')
+		{
+			s++;
+			print_one(&count, ap, &s, fd);
+		}
+		else
+			put_len(&count, s, 1, fd);
+		if (count < 0)
+			break ;
+		s++;
+	}
+	return (count);
+}
+
 int	ft_dprintf(int fd, const char *s, ...)
 {
 	va_list	ap;
@@ -69,20 +90,7 @@ int	ft_dprintf(int fd, const char *s, ...)
 	if (!s)
 		return (-1);
 	va_start(ap, s);
-	count = 0;
-	while (*s)
-	{
-		if (*s == '%')
-		{
-			s++;
-			print_one(&count, &ap, &s, fd);
-		}
-		else
-			put_len(&count, s, 1, fd);
-		if (count < 0)
-			break ;
-		s++;
-	}
+	count = ft_vdprintf(fd, s, &ap);
 	va_end(ap);
 	return (count);
 }

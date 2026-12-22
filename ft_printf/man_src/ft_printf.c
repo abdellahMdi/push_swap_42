@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 22:21:03 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/22 03:59:26 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 05:25:55 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,13 @@
 
 int	ft_printf(const char *s, ...)
 {
-	return (ft_dprintf(1, s));
+	va_list	ap;
+	int		count;
+
+	if (!s)
+		return (-1);
+	va_start(ap, s);
+	count = ft_vdprintf(1, s, &ap);
+	va_end(ap);
+	return (count);
 }
