@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: abdemahm <abdemahm@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/21 16:59:24 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/22 04:05:01 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,15 @@ typedef struct s_chunks
     size_t  min;
     size_t  max;
 }   t_chunks;
+
+typedef struct s_operations
+{
+    struct s_operations    *prev;
+    struct s_operations    *next;
+    char    c1;
+    char    c2;
+    char    c3;
+} t_operations;
 
     //chunk_sort
     int	ft_sqrt(int nb);
@@ -109,5 +118,13 @@ int	rr(t_stacks **stacks);
 int	sa(t_stacks **stacks);
 int	sb(t_stacks **stacks);
 int	ss(t_stacks **stacks);
+
+
+//checker functions
+
+void	checker_push_swap(int ac, char **av);
+char *verify_if_sorted(t_stacks *head);
+void sorte_using_ops(t_stacks *head, t_operations *operations);
+t_operations *read_op(void);
 
 #endif
