@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 09:27:01 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/10/22 09:27:06 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/23 11:01:04 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
 
+	if (!s1 || !s2)
+		return (1);
 	i = 0;
 	while (i < n && s1[i] && s1[i] == s2[i])
 		i++;

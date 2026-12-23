@@ -6,8 +6,6 @@ LIBFTPRINTF = ft_printf/libftprintf.a
 
 LIB = libpush.a
 
-INC = -Iincludes
-
 LIB_BONUS = libpush_bonus.a
 
 BONUS_SRC = main_checker.c \
@@ -48,10 +46,10 @@ $(LIB) : $(OBJ)
 	ar rcs $(LIB)  $(OBJ)
 
 $(NAME) : $(LIB) main.c
-	$(COMPILE_FLAGS) main.c $(LIB) $(INC) -o $(NAME)
+	$(COMPILE_FLAGS) main.c $(LIB)  -o $(NAME)
 
 %.o:%.c push_swap.h get_next_line.h
-	$(COMPILE_FLAGS) $(INC) -c $< -o $@
+	$(COMPILE_FLAGS) -c $< -o $@
 
 clean :
 	$(MAKE) -C ft_printf clean
@@ -69,7 +67,7 @@ $(LIB_BONUS) : $(BONUS_OBJS)
 	ar rcs $(LIB_BONUS) $(BONUS_OBJS)
 
 $(NAME_CHECKER) : $(LIB_BONUS) $(LIB)
-	$(COMPILE_FLAGS) $(LIB_BONUS) $(LIB) $(INC) -o $(NAME_CHECKER)
+	$(COMPILE_FLAGS) $(LIB_BONUS) $(LIB) -o $(NAME_CHECKER)
 
 .PHONY : all bonus re clean fclean
 
