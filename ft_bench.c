@@ -107,8 +107,8 @@ void	ft_bench(t_stacks **stacks, int disorder, char *strat)
 	if (stacks == NULL || (*stacks) == NULL || disorder > 10000
 		|| strat == NULL)
 		return ;
-	ft_dprintf(2, "[bench] disorder:  %d.%d%d%%\n", (disorder / 100),
-		disorder % 100 / 10, disorder % 10);
+	ft_dprintf(2, "[bench] disorder:  %d.%d%d%%\n", (disorder / 100), disorder
+		% 100 / 10, disorder % 10);
 	ft_dprintf(2, "[bench] strategy: %s / O(%s)\n", strat,
 		ft_complexity(disorder, strat));
 	ft_dprintf(2, "[bench] total_ops: %i\t\n",

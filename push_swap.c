@@ -6,7 +6,7 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:30 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/22 15:13:28 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/23 08:33:01 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,18 +61,14 @@ char	*choose_sorting(char **av, long *avint, t_stacks **head, char **avclean)
 	i = 0;
 	while (avclean[i])
 		i++;
-	if (i > 3)
-	{
-		if (!ft_strncmp(av[1], "--simple", 9) || !ft_strncmp(av[2], "--simple",
-				9))
-			return (simple(head));
-		else if (!ft_strncmp(av[1], "--medium", 9) || !ft_strncmp(av[2],
-				"--medium", 9))
-			return (medium(head));
-		else if (!ft_strncmp(av[1], "--complex", 10) || !ft_strncmp(av[2],
-				"--complex", 10))
-			return (complexe(head));
-	}
+	if (!ft_strncmp(av[1], "--simple", 9) || !ft_strncmp(av[2], "--simple", 9))
+		return (simple(head));
+	else if (!ft_strncmp(av[1], "--medium", 9) || !ft_strncmp(av[2], "--medium",
+			9))
+		return (medium(head));
+	else if (!ft_strncmp(av[1], "--complex", 10) || !ft_strncmp(av[2],
+			"--complex", 10))
+		return (complexe(head));
 	return (adaptive_mode(avint, head, i));
 }
 

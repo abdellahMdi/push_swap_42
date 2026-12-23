@@ -13,28 +13,28 @@ LIB_BONUS = libpush_bonus.a
 BONUS_SRC = main_checker.c \
 	    checker_bonus.c \
 	    check_ops.c \
-	    get_next_line/get_next_line.c \
-	    get_next_line/get_next_line_utils.c
+	    get_next_line.c \
+	    get_next_line_utils.c
 
 COMPILE_FLAGS = cc -Wall -Wextra -Werror -g
 
-SRC = src/check_input.c \
-      src/get_disorder.c \
-      src/push_stack.c \
-      src/reverse_rotate_stack.c \
-      src/rotate_stack.c \
-      src/swap_stack.c \
-      src/simple.c \
-      src/medium.c \
-      src/complex.c \
-      src/push_swap.c \
-      src/sort_2.c \
-      src/sort_3.c \
-      src/chunks_sort.c \
-      src/chunks_utlis.c \
-      src/parsing.c \
-      src/ft_bench.c \
-      src/adaptive.c \
+SRC = check_input.c \
+      get_disorder.c \
+      push_stack.c \
+      reverse_rotate_stack.c \
+      rotate_stack.c \
+      swap_stack.c \
+      simple.c \
+      medium.c \
+      complex.c \
+      push_swap.c \
+      sort_2.c \
+      sort_3.c \
+      chunks_sort.c \
+      chunks_utlis.c \
+      parsing.c \
+      ft_bench.c \
+      adaptive.c \
 
 OBJ = $(SRC:.c=.o)
 
@@ -50,7 +50,7 @@ $(LIB) : $(OBJ)
 $(NAME) : $(LIB) main.c
 	$(COMPILE_FLAGS) main.c $(LIB) $(INC) -o $(NAME)
 
-%.o:%.c ./includes/push_swap.h ./get_next_line/get_next_line.h
+%.o:%.c push_swap.h get_next_line.h
 	$(COMPILE_FLAGS) $(INC) -c $< -o $@
 
 clean :

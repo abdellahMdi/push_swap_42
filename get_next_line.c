@@ -45,8 +45,8 @@ char	*fill_line(char **stash, long n)
 		return (lign);
 	}
 	lign = ftm_substr(*stash, 0, ftm_strlen(*stash, '\n') + 1);
-	*stash = ftm_substr(*stash, ftm_strlen(*stash, '\n') + 1,
-			ftm_strlen(*stash, 0));
+	*stash = ftm_substr(*stash, ftm_strlen(*stash, '\n') + 1, ftm_strlen(*stash,
+				0));
 	free(temp);
 	if (*stash)
 		return (lign);

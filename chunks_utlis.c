@@ -70,8 +70,8 @@ t_chunks	**chunks_create(size_t n, size_t number_of_chunks)
 
 void	set_index(t_stacks **head)
 {
-	t_stack		*a;
-	t_stack		*tmp;
+	t_stack	*a;
+	t_stack	*tmp;
 
 	a = (*head)->a;
 	while (a)

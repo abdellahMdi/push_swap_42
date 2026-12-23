@@ -6,15 +6,15 @@
 /*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:58:13 by mtraichl          #+#    #+#             */
-/*   Updated: 2026/12/22 15:12:34 by mtraichl         ###   ########.fr       */
+/*   Updated: 2026/12/23 09:05:49 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "../ft_printf/includes/ft_printf.h"
-# include "../get_next_line/get_next_line.h"
+# include "ft_printf/includes/ft_printf.h"
+# include "get_next_line.h"
 # include <limits.h>
 # include <stdlib.h>
 # include <unistd.h>
