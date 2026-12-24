@@ -6,33 +6,39 @@ LIBFTPRINTF = ft_printf/libftprintf.a
 
 LIB = libpush.a
 
+INC = -Iincludes
+
+GNL_INC = includes/get_next_line.h
+
+PS_INC = includes/push_swap.h
+
 LIB_BONUS = libpush_bonus.a
 
-BONUS_SRC = main_checker.c \
-	    checker_bonus.c \
-	    check_ops.c \
-	    get_next_line.c \
-	    get_next_line_utils.c
+BONUS_SRC = src/checker/main_checker.c \
+	    src/checker/checker_bonus.c \
+	    src/checker/check_ops.c \
+	    get_next_line/get_next_line.c \
+	    get_next_line/get_next_line_utils.c
 
-COMPILE_FLAGS = cc -Wall -Wextra -Werror -g
+COMPILE_FLAGS = cc -Wall -Wextra -Werror
 
-SRC = check_input.c \
-      get_disorder.c \
-      push_stack.c \
-      reverse_rotate_stack.c \
-      rotate_stack.c \
-      swap_stack.c \
-      simple.c \
-      medium.c \
-      complex.c \
-      push_swap.c \
-      sort_2.c \
-      sort_3.c \
-      chunks_sort.c \
-      chunks_utlis.c \
-      parsing.c \
-      ft_bench.c \
-      adaptive.c \
+SRC = src/utils/check_input.c \
+      src/utils/get_disorder.c \
+      src/instructions/push_stack.c \
+      src/instructions/reverse_rotate_stack.c \
+      src/instructions/rotate_stack.c \
+      src/instructions/swap_stack.c \
+      src/sorting_algo/simple_algo/simple.c \
+      src/sorting_algo/medium_algo/medium.c \
+      src/sorting_algo/complex_algo/complex.c \
+      src/push_swap/push_swap.c \
+      src/sorting_algo/sort_2.c \
+      src/sorting_algo/sort_3.c \
+      src/sorting_algo/medium_algo/chunks_sort.c \
+      src/sorting_algo/medium_algo/chunks_utlis.c \
+      src/utils/parsing.c \
+      src/benchmark/ft_bench.c \
+      src/sorting_algo/adaptive_algo/adaptive.c \
 
 OBJ = $(SRC:.c=.o)
 
@@ -46,10 +52,10 @@ $(LIB) : $(OBJ)
 	ar rcs $(LIB)  $(OBJ)
 
 $(NAME) : $(LIB) main.c
-	$(COMPILE_FLAGS) main.c $(LIB)  -o $(NAME)
+	$(COMPILE_FLAGS) main.c $(LIB) $(INC) -o $(NAME)
 
-%.o:%.c push_swap.h get_next_line.h
-	$(COMPILE_FLAGS) -c $< -o $@
+%.o:%.c $(PS_INC) $(GNL_INC)
+	$(COMPILE_FLAGS) -c $(INC) $< -o $@
 
 clean :
 	$(MAKE) -C ft_printf clean
@@ -67,7 +73,7 @@ $(LIB_BONUS) : $(BONUS_OBJS)
 	ar rcs $(LIB_BONUS) $(BONUS_OBJS)
 
 $(NAME_CHECKER) : $(LIB_BONUS) $(LIB)
-	$(COMPILE_FLAGS) $(LIB_BONUS) $(LIB) -o $(NAME_CHECKER)
+	$(COMPILE_FLAGS) $(LIB_BONUS) $(LIB) $(INC) -o $(NAME_CHECKER)
 
 .PHONY : all bonus re clean fclean
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mtraichl <mtraichl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mtraichl <mtraichl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 02:09:57 by abdemahm          #+#    #+#             */
-/*   Updated: 2026/12/22 07:40:30 by mtraichl         ###   ########.fr       */
+/*   Created: 2026/12/04 10:06:13 by mtraichl          #+#    #+#             */
+/*   Updated: 2026/12/04 10:15:03 by mtraichl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,17 @@
 # include <unistd.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 1
+#  define BUFFER_SIZE 42
+# endif
+
+# ifndef EOF
+#  define EOF -1
 # endif
 
 char	*get_next_line(int fd);
-char	*ft_read_write(char *stash, char *buffer);
-char	*fill_line(char **stash, long n);
-char	*ftm_strjoin(char const *s1, char const *s2);
-char	*ftm_strchr(const char *s, int c);
-size_t	ftm_strlen(const char *s, char c);
-char	*ftm_strdup(const char *s);
-char	*ftm_substr(char const *s, unsigned int start, size_t len);
-
+char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strchr(const char *s, int c);
+size_t	ft_strlen(const char *s);
+char	*ft_strdup(const char *s);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
 #endif
